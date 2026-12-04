@@ -1,0 +1,209 @@
+name: Playwright tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    # Nightly full regression at 01:00 Asia/Colombo (19:30 UTC)
+    - cron: '30 19 * * *'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Which tests to run
+        type: choice
+        options: [smoke, sanity, regression, feature, custom]
+        default: smoke
+      feature:
+        description: 'Feature, when suite = feature (auth, catalog, cart, checkout, admin)'
+        type: string
+        default: ''
+      grep:
+        description: 'Custom --grep, when suite = custom (e.g. "@api", "@ui.*@cart", a test title)'
+        type: string
+        default: ''
+      environment:
+        description: 'local = self-hosted Toolshop in Docker (UI + API + DB); public = practicesoftwaretesting.com (DB tests skipped)'
+        type: choice
+        options: [local, public]
+        default: local
+      browsers:
+        description: UI browsers
+        type: choice
+        options: [chromium, all]
+        default: chromium
+
+concurrency:
+  group: playwright-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # publish the Allure report to the gh-pages branch
+
+jobs:
+  plan:
+    name: Plan run
+    runs-on: ubuntu-latest
+    outputs:
+      grep: ${{ steps.plan.outputs.grep }}
+      shards: ${{ steps.plan.outputs.shards }}
+      shard_total: ${{ steps.plan.outputs.shard_total }}
+      test_env: ${{ steps.plan.outputs.test_env }}
+      browsers: ${{ steps.plan.outputs.browsers }}
+    steps:
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          SUITE: ${{ inputs.suite }}
+          FEATURE: ${{ inputs.feature }}
+          GREP: ${{ inputs.grep }}
+          TEST_ENV: ${{ inputs.environment || 'local' }}
+          BROWSERS: ${{ inputs.browsers || 'chromium' }}
+        run: |
+          case "$EVENT" in
+            pull_request) suite=smoke ;;
+            push)         suite=sanity ;;
+            schedule)     suite=regression; BROWSERS=all ;;
+            *)            suite="$SUITE" ;;
+          esac
+          case "$suite" in
+            smoke)      grep='@smoke';      shards=1 ;;
+            sanity)     grep='@sanity';     shards=1 ;;
+            regression) grep='@regression'; shards=4 ;;
+            feature)    [ -n "$FEATURE" ] || { echo "::error::Set 'feature' when suite = feature"; exit 1; }
+                        grep="@feature-${FEATURE}\\b"; shards=1 ;;
+            custom)     [ -n "$GREP" ] || { echo "::error::Set 'grep' when suite = custom"; exit 1; }
+                        grep="$GREP"; shards=2 ;;
+          esac
+          echo "grep=$grep" >> "$GITHUB_OUTPUT"
+          echo "shard_total=$shards" >> "$GITHUB_OUTPUT"
+          echo "shards=$(seq -s, 1 $shards | sed 's/^/[/; s/$/]/')" >> "$GITHUB_OUTPUT"
+          echo "test_env=$TEST_ENV" >> "$GITHUB_OUTPUT"
+          echo "browsers=$BROWSERS" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Test plan"
+            echo "| Suite | Grep | Shards | Environment | Browsers |"
+            echo "| --- | --- | --- | --- | --- |"
+            echo "| $suite | \`$grep\` | $shards | $TEST_ENV | $BROWSERS |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  test:
+    name: Tests (shard ${{ matrix.shard }}/${{ needs.plan.outputs.shard_total }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      CI: 'true'
+      TEST_ENV: ${{ needs.plan.outputs.test_env }}
+      BROWSERS: ${{ needs.plan.outputs.browsers }}
+      # Demo-app seed credentials; set repo secrets to override.
+      CUSTOMER_PASSWORD: ${{ secrets.CUSTOMER_PASSWORD || 'welcome01' }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD || 'welcome01' }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD || 'root' }}
+      LOG_LEVEL: info
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start self-hosted Toolshop (UI + API + DB)
+        if: env.TEST_ENV == 'local'
+        run: npm run app:up
+
+      - name: Install Playwright browsers
+        run: |
+          if [ "$BROWSERS" = "all" ]; then npx playwright install --with-deps; else npx playwright install --with-deps chromium; fi
+
+      - name: Run tests
+        run: npx playwright test --grep "${{ needs.plan.outputs.grep }}" --shard=${{ matrix.shard }}/${{ needs.plan.outputs.shard_total }}
+
+      - name: Upload Allure results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.shard }}
+          path: allure-results
+          retention-days: 7
+
+      - name: Upload logs, traces and Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts-${{ matrix.shard }}
+          path: |
+            logs/
+            test-results/
+            playwright-report/
+          retention-days: 7
+
+      - name: Stop Toolshop
+        if: ${{ always() && env.TEST_ENV == 'local' }}
+        run: npm run app:down
+
+  report:
+    name: Allure report
+    needs: [plan, test]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download Allure results from all shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-*
+          path: allure-results
+          merge-multiple: true
+
+      - name: Restore report history from gh-pages
+        run: |
+          mkdir -p allure-history
+          git fetch --depth=1 origin gh-pages 2>/dev/null \
+            && git show origin/gh-pages:history/history.jsonl > allure-history/history.jsonl 2>/dev/null \
+            || echo "No previous history yet"
+
+      - name: Generate Allure report
+        run: |
+          npx allure generate allure-results --clean
+          mkdir -p allure-report/history
+          [ -f allure-history/history.jsonl ] && cp allure-history/history.jsonl allure-report/history/ || true
+
+      - name: Upload Allure report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 14
+
+      - name: Publish to GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-report
+          commit_message: 'Allure report for ${{ github.sha }}'
+
+      - name: Link the report
+        if: github.event_name != 'pull_request'
+        run: |
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          echo "### Allure report: https://${owner,,}.github.io/${repo}/" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,47 @@
+# Self-hosted copy of the Toolshop demo app (https://github.com/testsmith-io/practice-software-testing)
+# Used by the regression run so DB tests can reach the database.
+#   UI  -> http://localhost:4200
+#   API -> http://localhost:8091
+#   DB  -> mariadb on localhost:3306 (toolshop / user / root)
+name: toolshop
+services:
+  laravel-api:
+    image: testsmith/practice-software-testing-sprint5-api
+    environment:
+      - DB_PORT=3306
+      - DB_HOST=mariadb
+      - host=localhost
+      - DISABLE_LOGGING=true
+    volumes:
+      - laravel-app-code:/var/www
+    depends_on:
+      - mariadb
+
+  angular-ui:
+    image: testsmith/practice-software-testing-sprint5-ui
+    ports:
+      - "4200:4200"
+    command: bash -c "ng serve --host 0.0.0.0 --port 4200"
+
+  web:
+    image: nginx:1.23.3-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - laravel-app-code:/var/www
+    ports:
+      - "8091:80"
+    depends_on:
+      - laravel-api
+
+  mariadb:
+    image: yobasystems/alpine-mariadb:10.6.11
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: user
+      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: toolshop
+
+volumes:
+  laravel-app-code:

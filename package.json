@@ -1,0 +1,35 @@
+{
+  "name": "playwright-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright UI + API + DB automation suite for the Toolshop demo app (practicesoftwaretesting.com)",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:sanity": "playwright test --grep @sanity",
+    "test:regression": "playwright test --grep @regression",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "test:db": "playwright test --project=db",
+    "test:feature": "node scripts/run-feature.mjs",
+    "typecheck": "tsc --noEmit",
+    "app:up": "node scripts/app-up.mjs",
+    "app:down": "docker compose -f docker/docker-compose.yml down -v",
+    "report:generate": "allure generate allure-results --clean",
+    "report": "allure generate allure-results --clean && allure open allure-report",
+    "clean": "node -e \"for (const d of ['allure-results','allure-report','test-results','playwright-report','logs']) require('fs').rmSync(d,{recursive:true,force:true})\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.16.0",
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.26.1",
+    "typescript": "^5.9.3",
+    "winston": "^3.19.0"
+  }
+}
