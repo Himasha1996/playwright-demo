@@ -1,8 +1,0 @@
-2026-12-04 15:32:18.336 INFO  [w3 | a customer registered via the API is stored correctly] TEST START "Customer data in the database > a customer registered via the API is stored correctly" project=db env=local
-2026-12-04 15:32:18.338 INFO  [w3 | a customer registered via the API is stored correctly] STEP START  POST /users/register
-2026-12-04 15:32:18.655 INFO  [w3 | a customer registered via the API is stored correctly] <-- POST /users/register 201 (317 ms)
-2026-12-04 15:32:18.655 INFO  [w3 | a customer registered via the API is stored correctly] STEP PASS   POST /users/register (317 ms)
-2026-12-04 15:32:18.658 INFO  [w3 | a customer registered via the API is stored correctly] STEP START  DB SELECT id, first_name, last_name, email, city, country, dob, role, enabled, pass
-2026-12-04 15:32:18.660 INFO  [w3 | a customer registered via the API is stored correctly] DB SELECT id, first_name, last_name, email, city, country, dob, role, enabled, password FROM users WHERE email = ? params=["pw.auto.8c4e210b@example.com"] -> 1 row(s) (2 ms)
-2026-12-04 15:32:18.660 INFO  [w3 | a customer registered via the API is stored correctly] STEP PASS   DB SELECT id, first_name, last_name, email, city, country, dob, role, enabled, pass (2 ms)
-2026-12-04 15:32:18.664 INFO  [w3 | a customer registered via the API is stored correctly] TEST END   status=passed duration=326 ms
