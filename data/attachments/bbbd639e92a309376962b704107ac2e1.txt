@@ -1,0 +1,33 @@
+2026-12-06 01:09:36.998 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] TEST START "Orders > an order placed in the UI creates an invoice in the DB (UI + DB)" project=db env=local
+2026-12-06 01:09:37.307 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  GET /products/search
+2026-12-06 01:09:37.348 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] <-- GET /products/search {"q":"Claw Hammer"} 200 (41 ms)
+2026-12-06 01:09:37.349 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   GET /products/search (42 ms)
+2026-12-06 01:09:37.355 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  DB SELECT id FROM users WHERE email = ?
+2026-12-06 01:09:37.358 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] DB SELECT id FROM users WHERE email = ? params=["customer@practicesoftwaretesting.com"] -> 1 row(s) (3 ms)
+2026-12-06 01:09:37.358 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   DB SELECT id FROM users WHERE email = ? (3 ms)
+2026-12-06 01:09:37.358 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Open login page
+2026-12-06 01:09:37.694 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2026-12-06 01:09:37.695 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2026-12-06 01:09:37.810 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Open login page (451 ms)
+2026-12-06 01:09:37.811 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Log in as customer@practicesoftwaretesting.com
+2026-12-06 01:09:37.940 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Log in as customer@practicesoftwaretesting.com (129 ms)
+2026-12-06 01:09:38.542 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Open product page 01M94EBG7HMYD3YMMTXE4ABTFK
+2026-12-06 01:09:38.838 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Open product page 01M94EBG7HMYD3YMMTXE4ABTFK (296 ms)
+2026-12-06 01:09:38.839 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Add 2 to cart
+2026-12-06 01:09:39.028 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Add 2 to cart (189 ms)
+2026-12-06 01:09:39.028 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Open cart
+2026-12-06 01:09:39.153 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Open cart (125 ms)
+2026-12-06 01:09:39.156 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Proceed from cart
+2026-12-06 01:09:39.459 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Proceed from cart (303 ms)
+2026-12-06 01:09:39.461 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Proceed as signed-in customer
+2026-12-06 01:09:39.520 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Proceed as signed-in customer (59 ms)
+2026-12-06 01:09:39.522 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Confirm billing address
+2026-12-06 01:09:39.982 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Confirm billing address (460 ms)
+2026-12-06 01:09:39.983 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Pay with cash-on-delivery
+2026-12-06 01:09:40.110 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Pay with cash-on-delivery (127 ms)
+2026-12-06 01:09:40.110 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  Place order
+2026-12-06 01:09:40.264 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   Place order (154 ms)
+2026-12-06 01:09:40.265 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP START  DB SELECT i.status, i.total, ii.product_id, ii.quantity FROM invoices i JOIN invoic
+2026-12-06 01:09:40.266 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] DB SELECT i.status, i.total, ii.product_id, ii.quantity FROM invoices i JOIN invoice_items ii ON ii.invoice_id = i.id WHERE i.user_id = ? AND i.invoice_number = ? params=["01M94EBG37YHMF24YYMTQ9SWM9","INV-2026000005"] -> 1 row(s) (1 ms)
+2026-12-06 01:09:40.266 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] STEP PASS   DB SELECT i.status, i.total, ii.product_id, ii.quantity FROM invoices i JOIN invoic (1 ms)
+2026-12-06 01:09:40.402 INFO  [w0 | an order placed in the UI creates an invoice in the DB (UI + DB)] TEST END   status=passed duration=3038 ms
