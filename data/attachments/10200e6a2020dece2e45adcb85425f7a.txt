@@ -1,0 +1,12 @@
+2026-12-08 06:33:22.561 INFO  [w2 | customer can sign out] TEST START "Login > customer can sign out" project=ui-webkit env=local
+2026-12-08 06:33:22.869 INFO  [w2 | customer can sign out] STEP START  Open login page
+2026-12-08 06:33:23.619 INFO  [w2 | customer can sign out] browser GET http://localhost:8091/users/me -> 401
+2026-12-08 06:33:23.921 INFO  [w2 | customer can sign out] STEP PASS   Open login page (1052 ms)
+2026-12-08 06:33:23.922 INFO  [w2 | customer can sign out] STEP START  Log in as customer@practicesoftwaretesting.com
+2026-12-08 06:33:25.035 INFO  [w2 | customer can sign out] STEP PASS   Log in as customer@practicesoftwaretesting.com (1113 ms)
+2026-12-08 06:33:25.188 INFO  [w2 | customer can sign out] browser GET http://localhost:8091/users/me -> 401
+2026-12-08 06:33:25.840 INFO  [w2 | customer can sign out] STEP START  Sign out
+2026-12-08 06:33:26.501 INFO  [w2 | customer can sign out] STEP PASS   Sign out (660 ms)
+2026-12-08 06:33:26.944 INFO  [w2 | customer can sign out] browser GET http://localhost:8091/users/me -> 401
+2026-12-08 06:33:27.120 WARN  [w2 | customer can sign out] browser GET http://localhost:8091/users/refresh -> 500
+2026-12-08 06:33:27.640 INFO  [w2 | customer can sign out] TEST END   status=passed duration=4493 ms

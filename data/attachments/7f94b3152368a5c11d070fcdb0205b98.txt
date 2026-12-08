@@ -1,0 +1,5 @@
+2026-12-08 06:33:10.854 INFO  [w1 | no product has a zero or negative price] TEST START "Catalog data in the database > no product has a zero or negative price" project=db env=local
+2026-12-08 06:33:10.854 INFO  [w1 | no product has a zero or negative price] STEP START  DB SELECT id, name, price FROM products WHERE price <= 0
+2026-12-08 06:33:10.856 INFO  [w1 | no product has a zero or negative price] DB SELECT id, name, price FROM products WHERE price <= 0 params=[] -> 0 row(s) (2 ms)
+2026-12-08 06:33:10.856 INFO  [w1 | no product has a zero or negative price] STEP PASS   DB SELECT id, name, price FROM products WHERE price <= 0 (2 ms)
+2026-12-08 06:33:10.857 INFO  [w1 | no product has a zero or negative price] TEST END   status=passed duration=3 ms
