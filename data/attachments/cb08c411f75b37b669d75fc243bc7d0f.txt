@@ -1,0 +1,8 @@
+2026-12-09 04:18:02.281 INFO  [w2 | customer can log in with valid credentials] TEST START "Login > customer can log in with valid credentials" project=ui-firefox env=local
+2026-12-09 04:18:04.191 INFO  [w2 | customer can log in with valid credentials] STEP START  Open login page
+2026-12-09 04:18:04.767 INFO  [w2 | customer can log in with valid credentials] browser GET http://localhost:8091/users/me -> 401
+2026-12-09 04:18:04.778 INFO  [w2 | customer can log in with valid credentials] browser GET http://localhost:8091/users/me -> 401
+2026-12-09 04:18:05.279 INFO  [w2 | customer can log in with valid credentials] STEP PASS   Open login page (1088 ms)
+2026-12-09 04:18:05.282 INFO  [w2 | customer can log in with valid credentials] STEP START  Log in as customer@practicesoftwaretesting.com
+2026-12-09 04:18:05.441 INFO  [w2 | customer can log in with valid credentials] STEP PASS   Log in as customer@practicesoftwaretesting.com (159 ms)
+2026-12-09 04:18:06.216 INFO  [w2 | customer can log in with valid credentials] TEST END   status=passed duration=2762 ms

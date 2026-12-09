@@ -1,0 +1,5 @@
+2026-12-09 04:18:21.427 INFO  [w1 | every product references an existing brand and category] TEST START "Catalog data in the database > every product references an existing brand and category" project=db env=local
+2026-12-09 04:18:21.427 INFO  [w1 | every product references an existing brand and category] STEP START  DB SELECT p.id, p.name FROM products p LEFT JOIN brands b ON b.id = p.brand_id LEFT
+2026-12-09 04:18:21.428 INFO  [w1 | every product references an existing brand and category] DB SELECT p.id, p.name FROM products p LEFT JOIN brands b ON b.id = p.brand_id LEFT JOIN categories c ON c.id = p.category_id WHERE b.id IS NULL OR c.id IS NULL params=[] -> 0 row(s) (1 ms)
+2026-12-09 04:18:21.429 INFO  [w1 | every product references an existing brand and category] STEP PASS   DB SELECT p.id, p.name FROM products p LEFT JOIN brands b ON b.id = p.brand_id LEFT (2 ms)
+2026-12-09 04:18:21.429 INFO  [w1 | every product references an existing brand and category] TEST END   status=passed duration=2 ms

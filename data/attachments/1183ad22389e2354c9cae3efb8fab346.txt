@@ -1,0 +1,8 @@
+2026-12-09 04:18:21.381 INFO  [w1 | API product details match the products table (API + DB)] TEST START "Catalog data in the database > API product details match the products table (API + DB)" project=db env=local
+2026-12-09 04:18:21.389 INFO  [w1 | API product details match the products table (API + DB)] STEP START  GET /products/search
+2026-12-09 04:18:21.408 INFO  [w1 | API product details match the products table (API + DB)] <-- GET /products/search {"q":"Combination Pliers"} 200 (19 ms)
+2026-12-09 04:18:21.408 INFO  [w1 | API product details match the products table (API + DB)] STEP PASS   GET /products/search (19 ms)
+2026-12-09 04:18:21.410 INFO  [w1 | API product details match the products table (API + DB)] STEP START  DB SELECT p.name, p.price, b.name AS brand, c.name AS category FROM products p JOIN
+2026-12-09 04:18:21.412 INFO  [w1 | API product details match the products table (API + DB)] DB SELECT p.name, p.price, b.name AS brand, c.name AS category FROM products p JOIN brands b ON b.id = p.brand_id JOIN categories c ON c.id = p.category_id WHERE p.id = ? params=["01M9CGAHTEN2FW0MJDFTXVC6D9"] -> 1 row(s) (2 ms)
+2026-12-09 04:18:21.412 INFO  [w1 | API product details match the products table (API + DB)] STEP PASS   DB SELECT p.name, p.price, b.name AS brand, c.name AS category FROM products p JOIN (2 ms)
+2026-12-09 04:18:21.415 INFO  [w1 | API product details match the products table (API + DB)] TEST END   status=passed duration=34 ms

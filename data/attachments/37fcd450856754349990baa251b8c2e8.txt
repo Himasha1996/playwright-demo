@@ -1,0 +1,16 @@
+2026-12-09 04:18:22.716 INFO  [w3 | deleting the only product empties the cart] TEST START "Shopping cart > deleting the only product empties the cart" project=ui-webkit env=local
+2026-12-09 04:18:22.980 INFO  [w3 | deleting the only product empties the cart] STEP START  GET /products/search
+2026-12-09 04:18:23.008 INFO  [w3 | deleting the only product empties the cart] <-- GET /products/search {"q":"Combination Pliers"} 200 (27 ms)
+2026-12-09 04:18:23.008 INFO  [w3 | deleting the only product empties the cart] STEP PASS   GET /products/search (28 ms)
+2026-12-09 04:18:23.011 INFO  [w3 | deleting the only product empties the cart] STEP START  Open product page 01M9CGABA0AX94GTWM3AY5BGKC
+2026-12-09 04:18:23.535 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-09 04:18:23.763 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Open product page 01M9CGABA0AX94GTWM3AY5BGKC (752 ms)
+2026-12-09 04:18:23.766 INFO  [w3 | deleting the only product empties the cart] STEP START  Add 1 to cart
+2026-12-09 04:18:24.171 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Add 1 to cart (405 ms)
+2026-12-09 04:18:24.173 INFO  [w3 | deleting the only product empties the cart] STEP START  Open cart
+2026-12-09 04:18:24.393 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-09 04:18:24.393 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Open cart (220 ms)
+2026-12-09 04:18:24.394 INFO  [w3 | deleting the only product empties the cart] STEP START  Remove "Combination Pliers" from cart
+2026-12-09 04:18:24.537 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-09 04:18:24.829 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Remove "Combination Pliers" from cart (435 ms)
+2026-12-09 04:18:25.424 INFO  [w3 | deleting the only product empties the cart] TEST END   status=passed duration=2267 ms

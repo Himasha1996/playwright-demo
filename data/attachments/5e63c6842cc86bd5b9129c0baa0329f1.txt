@@ -1,5 +1,0 @@
-2026-12-08 06:33:07.308 INFO  [w0 | GET /products/{id} returns 404 for an unknown id] TEST START "Products API > GET /products/{id} returns 404 for an unknown id" project=api env=local
-2026-12-08 06:33:07.310 INFO  [w0 | GET /products/{id} returns 404 for an unknown id] STEP START  GET /products/00000000000000000000000000
-2026-12-08 06:33:07.318 INFO  [w0 | GET /products/{id} returns 404 for an unknown id] <-- GET /products/00000000000000000000000000 404 (8 ms)
-2026-12-08 06:33:07.318 INFO  [w0 | GET /products/{id} returns 404 for an unknown id] STEP PASS   GET /products/00000000000000000000000000 (8 ms)
-2026-12-08 06:33:07.320 INFO  [w0 | GET /products/{id} returns 404 for an unknown id] TEST END   status=passed duration=11 ms
