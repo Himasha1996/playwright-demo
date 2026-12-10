@@ -1,1 +1,0 @@
-2026-12-09 04:18:17.746 WARN  [w2 | customer can sign out] browser GET http://localhost:8091/users/refresh -> 500

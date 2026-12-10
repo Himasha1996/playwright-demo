@@ -1,0 +1,5 @@
+2026-12-10 08:34:37.913 INFO  [w1 | GET /products sorted by price ascending is ordered] TEST START "Products API > GET /products sorted by price ascending is ordered" project=api env=local
+2026-12-10 08:34:37.916 INFO  [w1 | GET /products sorted by price ascending is ordered] STEP START  GET /products
+2026-12-10 08:34:37.933 INFO  [w1 | GET /products sorted by price ascending is ordered] <-- GET /products {"sort":"price,asc"} 200 (17 ms)
+2026-12-10 08:34:37.933 INFO  [w1 | GET /products sorted by price ascending is ordered] STEP PASS   GET /products (17 ms)
+2026-12-10 08:34:37.936 INFO  [w1 | GET /products sorted by price ascending is ordered] TEST END   status=passed duration=21 ms

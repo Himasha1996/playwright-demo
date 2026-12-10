@@ -1,9 +1,0 @@
-2026-12-09 04:18:26.332 INFO  [w2 | wrong password shows an error and stays on login] TEST START "Login > wrong password shows an error and stays on login" project=ui env=local
-2026-12-09 04:18:26.392 INFO  [w2 | wrong password shows an error and stays on login] STEP START  Open login page
-2026-12-09 04:18:26.709 INFO  [w2 | wrong password shows an error and stays on login] browser GET http://localhost:8091/users/me -> 401
-2026-12-09 04:18:26.712 INFO  [w2 | wrong password shows an error and stays on login] browser GET http://localhost:8091/users/me -> 401
-2026-12-09 04:18:26.798 INFO  [w2 | wrong password shows an error and stays on login] STEP PASS   Open login page (406 ms)
-2026-12-09 04:18:26.799 INFO  [w2 | wrong password shows an error and stays on login] STEP START  Log in as customer@practicesoftwaretesting.com
-2026-12-09 04:18:26.885 INFO  [w2 | wrong password shows an error and stays on login] STEP PASS   Log in as customer@practicesoftwaretesting.com (87 ms)
-2026-12-09 04:18:26.959 INFO  [w2 | wrong password shows an error and stays on login] browser POST http://localhost:8091/users/login -> 401
-2026-12-09 04:18:27.107 INFO  [w2 | wrong password shows an error and stays on login] TEST END   status=passed duration=666 ms

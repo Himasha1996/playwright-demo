@@ -1,5 +1,0 @@
-2026-12-09 04:18:08.114 INFO  [w0 | GET /users/me without a token returns 401] TEST START "Users and auth API > GET /users/me without a token returns 401" project=api env=local
-2026-12-09 04:18:08.124 INFO  [w0 | GET /users/me without a token returns 401] STEP START  GET /users/me
-2026-12-09 04:18:08.140 INFO  [w0 | GET /users/me without a token returns 401] <-- GET /users/me 401 (16 ms)
-2026-12-09 04:18:08.140 INFO  [w0 | GET /users/me without a token returns 401] STEP PASS   GET /users/me (16 ms)
-2026-12-09 04:18:08.144 INFO  [w0 | GET /users/me without a token returns 401] TEST END   status=passed duration=30 ms

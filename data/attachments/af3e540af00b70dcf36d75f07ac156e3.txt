@@ -1,0 +1,7 @@
+2026-12-10 08:34:04.267 INFO  [w2 | filtering by category shows only that category] TEST START "Product search and filters > filtering by category shows only that category" project=ui-webkit env=local
+2026-12-10 08:34:04.549 INFO  [w2 | filtering by category shows only that category] STEP START  Open home page
+2026-12-10 08:34:05.141 INFO  [w2 | filtering by category shows only that category] browser GET http://localhost:8091/users/me -> 401
+2026-12-10 08:34:05.488 INFO  [w2 | filtering by category shows only that category] STEP PASS   Open home page (939 ms)
+2026-12-10 08:34:05.489 INFO  [w2 | filtering by category shows only that category] STEP START  Filter by category "Hammer"
+2026-12-10 08:34:05.880 INFO  [w2 | filtering by category shows only that category] STEP PASS   Filter by category "Hammer" (391 ms)
+2026-12-10 08:34:06.581 INFO  [w2 | filtering by category shows only that category] TEST END   status=passed duration=1665 ms
