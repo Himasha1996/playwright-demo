@@ -1,0 +1,5 @@
+2026-12-11 09:51:33.070 INFO  [w1 | POST /users/login with a wrong password returns 401] TEST START "Users and auth API > POST /users/login with a wrong password returns 401" project=api env=local
+2026-12-11 09:51:33.082 INFO  [w1 | POST /users/login with a wrong password returns 401] STEP START  POST /users/login
+2026-12-11 09:51:33.181 INFO  [w1 | POST /users/login with a wrong password returns 401] <-- POST /users/login 401 (99 ms)
+2026-12-11 09:51:33.181 INFO  [w1 | POST /users/login with a wrong password returns 401] STEP PASS   POST /users/login (99 ms)
+2026-12-11 09:51:33.190 INFO  [w1 | POST /users/login with a wrong password returns 401] TEST END   status=passed duration=117 ms

@@ -1,8 +1,0 @@
-2026-12-10 08:33:29.834 INFO  [w1 | sorting by name Z to A orders the grid] TEST START "Product search and filters > sorting by name Z to A orders the grid" project=ui-firefox env=local
-2026-12-10 08:33:31.736 INFO  [w1 | sorting by name Z to A orders the grid] STEP START  Open home page
-2026-12-10 08:33:32.546 INFO  [w1 | sorting by name Z to A orders the grid] browser GET http://localhost:8091/users/me -> 401
-2026-12-10 08:33:32.546 INFO  [w1 | sorting by name Z to A orders the grid] browser GET http://localhost:8091/users/me -> 401
-2026-12-10 08:33:33.742 INFO  [w1 | sorting by name Z to A orders the grid] STEP PASS   Open home page (2006 ms)
-2026-12-10 08:33:33.744 INFO  [w1 | sorting by name Z to A orders the grid] STEP START  Sort by name,desc
-2026-12-10 08:33:33.963 INFO  [w1 | sorting by name Z to A orders the grid] STEP PASS   Sort by name,desc (219 ms)
-2026-12-10 08:33:34.489 INFO  [w1 | sorting by name Z to A orders the grid] TEST END   status=passed duration=3350 ms

@@ -1,5 +1,0 @@
-2026-12-10 08:33:27.515 INFO  [w1 | email addresses are unique] TEST START "Customer data in the database > email addresses are unique" project=db env=local
-2026-12-10 08:33:27.516 INFO  [w1 | email addresses are unique] STEP START  DB SELECT email, COUNT(*) AS n FROM users GROUP BY email HAVING n > 1
-2026-12-10 08:33:27.518 INFO  [w1 | email addresses are unique] DB SELECT email, COUNT(*) AS n FROM users GROUP BY email HAVING n > 1 params=[] -> 0 row(s) (2 ms)
-2026-12-10 08:33:27.518 INFO  [w1 | email addresses are unique] STEP PASS   DB SELECT email, COUNT(*) AS n FROM users GROUP BY email HAVING n > 1 (2 ms)
-2026-12-10 08:33:27.519 INFO  [w1 | email addresses are unique] TEST END   status=passed duration=4 ms
