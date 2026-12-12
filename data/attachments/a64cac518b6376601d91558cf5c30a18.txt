@@ -1,5 +1,0 @@
-2026-12-11 09:51:39.445 INFO  [w3 | empty form shows required-field errors] TEST START "Login > empty form shows required-field errors" project=ui-webkit env=local
-2026-12-11 09:51:39.627 INFO  [w3 | empty form shows required-field errors] STEP START  Open login page
-2026-12-11 09:51:40.458 INFO  [w3 | empty form shows required-field errors] browser GET http://localhost:8091/users/me -> 401
-2026-12-11 09:51:40.679 INFO  [w3 | empty form shows required-field errors] STEP PASS   Open login page (1052 ms)
-2026-12-11 09:51:41.456 INFO  [w3 | empty form shows required-field errors] TEST END   status=passed duration=1623 ms

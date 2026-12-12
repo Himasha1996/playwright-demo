@@ -1,0 +1,5 @@
+2026-12-12 10:17:29.586 INFO  [w1 | POST /users/register rejects a duplicate email with 409] TEST START "Users and auth API > POST /users/register rejects a duplicate email with 409" project=api env=local
+2026-12-12 10:17:29.591 INFO  [w1 | POST /users/register rejects a duplicate email with 409] STEP START  POST /users/register
+2026-12-12 10:17:29.715 INFO  [w1 | POST /users/register rejects a duplicate email with 409] <-- POST /users/register 409 (124 ms)
+2026-12-12 10:17:29.715 INFO  [w1 | POST /users/register rejects a duplicate email with 409] STEP PASS   POST /users/register (124 ms)
+2026-12-12 10:17:29.719 INFO  [w1 | POST /users/register rejects a duplicate email with 409] TEST END   status=passed duration=131 ms

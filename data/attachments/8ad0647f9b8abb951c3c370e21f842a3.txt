@@ -1,0 +1,15 @@
+2026-12-12 10:18:00.627 INFO  [w2 | adding a product updates the cart badge and cart page] TEST START "Shopping cart > adding a product updates the cart badge and cart page" project=ui-firefox env=local
+2026-12-12 10:18:00.904 INFO  [w2 | adding a product updates the cart badge and cart page] STEP START  GET /products/search
+2026-12-12 10:18:00.970 INFO  [w2 | adding a product updates the cart badge and cart page] <-- GET /products/search {"q":"Combination Pliers"} 200 (66 ms)
+2026-12-12 10:18:00.970 INFO  [w2 | adding a product updates the cart badge and cart page] STEP PASS   GET /products/search (66 ms)
+2026-12-12 10:18:00.973 INFO  [w2 | adding a product updates the cart badge and cart page] STEP START  Open product page 01M9MW2KY2KMTMJ46T32CJXCBB
+2026-12-12 10:18:01.497 INFO  [w2 | adding a product updates the cart badge and cart page] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:01.504 INFO  [w2 | adding a product updates the cart badge and cart page] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:01.884 INFO  [w2 | adding a product updates the cart badge and cart page] STEP PASS   Open product page 01M9MW2KY2KMTMJ46T32CJXCBB (912 ms)
+2026-12-12 10:18:01.889 INFO  [w2 | adding a product updates the cart badge and cart page] STEP START  Add 2 to cart
+2026-12-12 10:18:02.325 INFO  [w2 | adding a product updates the cart badge and cart page] STEP PASS   Add 2 to cart (436 ms)
+2026-12-12 10:18:02.338 INFO  [w2 | adding a product updates the cart badge and cart page] STEP START  Open cart
+2026-12-12 10:18:02.477 INFO  [w2 | adding a product updates the cart badge and cart page] STEP PASS   Open cart (139 ms)
+2026-12-12 10:18:02.688 INFO  [w2 | adding a product updates the cart badge and cart page] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:02.700 INFO  [w2 | adding a product updates the cart badge and cart page] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:03.057 INFO  [w2 | adding a product updates the cart badge and cart page] TEST END   status=passed duration=2264 ms

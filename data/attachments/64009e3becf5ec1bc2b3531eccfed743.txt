@@ -1,0 +1,32 @@
+2026-12-12 10:18:14.905 INFO  [w2 | signed-in customer can check out with cash on delivery] TEST START "Checkout > signed-in customer can check out with cash on delivery" project=ui-webkit env=local
+2026-12-12 10:18:15.198 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  GET /products/search
+2026-12-12 10:18:15.241 INFO  [w2 | signed-in customer can check out with cash on delivery] <-- GET /products/search {"q":"Claw Hammer"} 200 (41 ms)
+2026-12-12 10:18:15.241 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   GET /products/search (43 ms)
+2026-12-12 10:18:15.246 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Open login page
+2026-12-12 10:18:15.982 INFO  [w2 | signed-in customer can check out with cash on delivery] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:16.359 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Open login page (1113 ms)
+2026-12-12 10:18:16.360 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Log in as customer@practicesoftwaretesting.com
+2026-12-12 10:18:16.827 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Log in as customer@practicesoftwaretesting.com (467 ms)
+2026-12-12 10:18:17.415 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Open product page 01M9MW2GEYSG9WEF3C1PE6HFJS
+2026-12-12 10:18:17.959 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Open product page 01M9MW2GEYSG9WEF3C1PE6HFJS (545 ms)
+2026-12-12 10:18:17.959 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Add 1 to cart
+2026-12-12 10:18:18.377 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Add 1 to cart (418 ms)
+2026-12-12 10:18:18.377 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Open cart
+2026-12-12 10:18:18.610 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Open cart (233 ms)
+2026-12-12 10:18:18.610 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Proceed from cart
+2026-12-12 10:18:18.996 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Proceed from cart (386 ms)
+2026-12-12 10:18:18.997 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Proceed as signed-in customer
+2026-12-12 10:18:19.135 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Proceed as signed-in customer (138 ms)
+2026-12-12 10:18:19.136 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Confirm billing address
+2026-12-12 10:18:19.807 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Confirm billing address (671 ms)
+2026-12-12 10:18:19.808 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Pay with cash-on-delivery
+2026-12-12 10:18:20.011 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Pay with cash-on-delivery (203 ms)
+2026-12-12 10:18:20.032 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  Place order
+2026-12-12 10:18:20.308 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   Place order (277 ms)
+2026-12-12 10:18:20.309 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  POST /users/login
+2026-12-12 10:18:20.395 INFO  [w2 | signed-in customer can check out with cash on delivery] <-- POST /users/login 200 (85 ms)
+2026-12-12 10:18:20.395 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   POST /users/login (86 ms)
+2026-12-12 10:18:20.396 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP START  GET /invoices
+2026-12-12 10:18:20.436 INFO  [w2 | signed-in customer can check out with cash on delivery] <-- GET /invoices 200 (40 ms)
+2026-12-12 10:18:20.437 INFO  [w2 | signed-in customer can check out with cash on delivery] STEP PASS   GET /invoices (41 ms)
+2026-12-12 10:18:20.707 INFO  [w2 | signed-in customer can check out with cash on delivery] TEST END   status=passed duration=5532 ms

@@ -1,0 +1,16 @@
+2026-12-12 10:18:02.378 INFO  [w3 | deleting the only product empties the cart] TEST START "Shopping cart > deleting the only product empties the cart" project=ui-webkit env=local
+2026-12-12 10:18:02.653 INFO  [w3 | deleting the only product empties the cart] STEP START  GET /products/search
+2026-12-12 10:18:02.691 INFO  [w3 | deleting the only product empties the cart] <-- GET /products/search {"q":"Combination Pliers"} 200 (38 ms)
+2026-12-12 10:18:02.692 INFO  [w3 | deleting the only product empties the cart] STEP PASS   GET /products/search (39 ms)
+2026-12-12 10:18:02.699 INFO  [w3 | deleting the only product empties the cart] STEP START  Open product page 01M9MW2GERGXDJDWC4VJ08S85G
+2026-12-12 10:18:03.416 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:03.929 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Open product page 01M9MW2GERGXDJDWC4VJ08S85G (1230 ms)
+2026-12-12 10:18:03.930 INFO  [w3 | deleting the only product empties the cart] STEP START  Add 1 to cart
+2026-12-12 10:18:04.319 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Add 1 to cart (389 ms)
+2026-12-12 10:18:04.323 INFO  [w3 | deleting the only product empties the cart] STEP START  Open cart
+2026-12-12 10:18:04.622 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:04.628 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Open cart (305 ms)
+2026-12-12 10:18:04.629 INFO  [w3 | deleting the only product empties the cart] STEP START  Remove "Combination Pliers" from cart
+2026-12-12 10:18:04.864 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:05.240 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Remove "Combination Pliers" from cart (611 ms)
+2026-12-12 10:18:05.852 INFO  [w3 | deleting the only product empties the cart] TEST END   status=passed duration=3037 ms

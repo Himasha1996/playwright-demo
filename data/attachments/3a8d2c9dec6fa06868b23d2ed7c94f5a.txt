@@ -1,0 +1,13 @@
+2026-12-12 10:17:57.430 INFO  [w3 | adding a product updates the cart badge and cart page] TEST START "Shopping cart > adding a product updates the cart badge and cart page" project=ui-webkit env=local
+2026-12-12 10:17:57.778 INFO  [w3 | adding a product updates the cart badge and cart page] STEP START  GET /products/search
+2026-12-12 10:17:57.828 INFO  [w3 | adding a product updates the cart badge and cart page] <-- GET /products/search {"q":"Combination Pliers"} 200 (50 ms)
+2026-12-12 10:17:57.829 INFO  [w3 | adding a product updates the cart badge and cart page] STEP PASS   GET /products/search (51 ms)
+2026-12-12 10:17:57.833 INFO  [w3 | adding a product updates the cart badge and cart page] STEP START  Open product page 01M9MW2GERGXDJDWC4VJ08S85G
+2026-12-12 10:17:58.724 INFO  [w3 | adding a product updates the cart badge and cart page] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:17:59.039 INFO  [w3 | adding a product updates the cart badge and cart page] STEP PASS   Open product page 01M9MW2GERGXDJDWC4VJ08S85G (1206 ms)
+2026-12-12 10:17:59.040 INFO  [w3 | adding a product updates the cart badge and cart page] STEP START  Add 2 to cart
+2026-12-12 10:18:00.416 INFO  [w3 | adding a product updates the cart badge and cart page] STEP PASS   Add 2 to cart (1376 ms)
+2026-12-12 10:18:00.433 INFO  [w3 | adding a product updates the cart badge and cart page] STEP START  Open cart
+2026-12-12 10:18:01.137 INFO  [w3 | adding a product updates the cart badge and cart page] STEP PASS   Open cart (704 ms)
+2026-12-12 10:18:01.468 INFO  [w3 | adding a product updates the cart badge and cart page] browser GET http://localhost:8091/users/me -> 401
+2026-12-12 10:18:02.353 INFO  [w3 | adding a product updates the cart badge and cart page] TEST END   status=passed duration=4330 ms
