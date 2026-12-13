@@ -1,0 +1,19 @@
+2026-12-13 08:08:51.608 INFO  [w3 | changing quantity in the cart recalculates the total] TEST START "Shopping cart > changing quantity in the cart recalculates the total" project=ui-firefox env=local
+2026-12-13 08:08:51.970 INFO  [w3 | changing quantity in the cart recalculates the total] STEP START  GET /products/search
+2026-12-13 08:08:52.048 INFO  [w3 | changing quantity in the cart recalculates the total] <-- GET /products/search {"q":"Combination Pliers"} 200 (78 ms)
+2026-12-13 08:08:52.048 INFO  [w3 | changing quantity in the cart recalculates the total] STEP PASS   GET /products/search (78 ms)
+2026-12-13 08:08:52.061 INFO  [w3 | changing quantity in the cart recalculates the total] STEP START  Open product page 01M9Q7379QZ1429VQXJGQ4KY5A
+2026-12-13 08:08:52.684 INFO  [w3 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:52.693 INFO  [w3 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:53.041 INFO  [w3 | changing quantity in the cart recalculates the total] STEP PASS   Open product page 01M9Q7379QZ1429VQXJGQ4KY5A (980 ms)
+2026-12-13 08:08:53.041 INFO  [w3 | changing quantity in the cart recalculates the total] STEP START  Add 1 to cart
+2026-12-13 08:08:53.462 INFO  [w3 | changing quantity in the cart recalculates the total] STEP PASS   Add 1 to cart (421 ms)
+2026-12-13 08:08:53.466 INFO  [w3 | changing quantity in the cart recalculates the total] STEP START  Open cart
+2026-12-13 08:08:53.966 INFO  [w3 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:53.967 INFO  [w3 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:54.144 INFO  [w3 | changing quantity in the cart recalculates the total] STEP PASS   Open cart (678 ms)
+2026-12-13 08:08:54.144 INFO  [w3 | changing quantity in the cart recalculates the total] STEP START  Set quantity of "Combination Pliers" to 3
+2026-12-13 08:08:54.172 INFO  [w3 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:54.172 INFO  [w3 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:54.361 INFO  [w3 | changing quantity in the cart recalculates the total] STEP PASS   Set quantity of "Combination Pliers" to 3 (217 ms)
+2026-12-13 08:08:54.751 INFO  [w3 | changing quantity in the cart recalculates the total] TEST END   status=passed duration=2888 ms

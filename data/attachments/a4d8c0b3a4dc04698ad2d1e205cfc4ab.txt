@@ -1,0 +1,12 @@
+2026-12-13 08:08:46.151 INFO  [w2 | new customer can register and then log in] TEST START "Registration > new customer can register and then log in" project=ui-firefox env=local
+2026-12-13 08:08:46.590 INFO  [w2 | new customer can register and then log in] STEP START  Open registration page
+2026-12-13 08:08:47.121 INFO  [w2 | new customer can register and then log in] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:47.123 INFO  [w2 | new customer can register and then log in] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:47.665 INFO  [w2 | new customer can register and then log in] STEP PASS   Open registration page (1075 ms)
+2026-12-13 08:08:47.665 INFO  [w2 | new customer can register and then log in] STEP START  Register pw.auto.f5f8bee9@example.com
+2026-12-13 08:08:48.477 INFO  [w2 | new customer can register and then log in] STEP PASS   Register pw.auto.f5f8bee9@example.com (812 ms)
+2026-12-13 08:08:48.994 INFO  [w2 | new customer can register and then log in] STEP START  Log in as pw.auto.f5f8bee9@example.com
+2026-12-13 08:08:49.361 INFO  [w2 | new customer can register and then log in] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:49.365 INFO  [w2 | new customer can register and then log in] browser GET http://localhost:8091/users/me -> 401
+2026-12-13 08:08:50.115 INFO  [w2 | new customer can register and then log in] STEP PASS   Log in as pw.auto.f5f8bee9@example.com (1121 ms)
+2026-12-13 08:08:51.504 INFO  [w2 | new customer can register and then log in] TEST END   status=passed duration=5232 ms
