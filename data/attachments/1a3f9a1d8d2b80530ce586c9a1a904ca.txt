@@ -1,0 +1,16 @@
+2026-12-14 08:45:20.052 INFO  [w2 | changing quantity in the cart recalculates the total] TEST START "Shopping cart > changing quantity in the cart recalculates the total" project=ui-webkit env=local
+2026-12-14 08:45:20.165 INFO  [w2 | changing quantity in the cart recalculates the total] STEP START  GET /products/search
+2026-12-14 08:45:20.186 INFO  [w2 | changing quantity in the cart recalculates the total] <-- GET /products/search {"q":"Combination Pliers"} 200 (21 ms)
+2026-12-14 08:45:20.187 INFO  [w2 | changing quantity in the cart recalculates the total] STEP PASS   GET /products/search (22 ms)
+2026-12-14 08:45:20.188 INFO  [w2 | changing quantity in the cart recalculates the total] STEP START  Open product page 01M9SVJFSHD60T2XVWF8ZB53X9
+2026-12-14 08:45:20.682 INFO  [w2 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-14 08:45:20.966 INFO  [w2 | changing quantity in the cart recalculates the total] STEP PASS   Open product page 01M9SVJFSHD60T2XVWF8ZB53X9 (778 ms)
+2026-12-14 08:45:20.967 INFO  [w2 | changing quantity in the cart recalculates the total] STEP START  Add 1 to cart
+2026-12-14 08:45:21.678 INFO  [w2 | changing quantity in the cart recalculates the total] STEP PASS   Add 1 to cart (711 ms)
+2026-12-14 08:45:21.679 INFO  [w2 | changing quantity in the cart recalculates the total] STEP START  Open cart
+2026-12-14 08:45:21.907 INFO  [w2 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-14 08:45:21.908 INFO  [w2 | changing quantity in the cart recalculates the total] STEP PASS   Open cart (229 ms)
+2026-12-14 08:45:21.908 INFO  [w2 | changing quantity in the cart recalculates the total] STEP START  Set quantity of "Combination Pliers" to 3
+2026-12-14 08:45:22.029 INFO  [w2 | changing quantity in the cart recalculates the total] browser GET http://localhost:8091/users/me -> 401
+2026-12-14 08:45:22.311 INFO  [w2 | changing quantity in the cart recalculates the total] STEP PASS   Set quantity of "Combination Pliers" to 3 (403 ms)
+2026-12-14 08:45:22.846 INFO  [w2 | changing quantity in the cart recalculates the total] TEST END   status=passed duration=2405 ms

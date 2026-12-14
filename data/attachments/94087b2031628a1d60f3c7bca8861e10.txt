@@ -1,5 +1,0 @@
-2026-12-13 08:08:23.346 INFO  [w0 | POST /users/register rejects a weak password with 422] TEST START "Users and auth API > POST /users/register rejects a weak password with 422" project=api env=local
-2026-12-13 08:08:23.347 INFO  [w0 | POST /users/register rejects a weak password with 422] STEP START  POST /users/register
-2026-12-13 08:08:23.361 INFO  [w0 | POST /users/register rejects a weak password with 422] <-- POST /users/register 422 (14 ms)
-2026-12-13 08:08:23.361 INFO  [w0 | POST /users/register rejects a weak password with 422] STEP PASS   POST /users/register (14 ms)
-2026-12-13 08:08:23.364 INFO  [w0 | POST /users/register rejects a weak password with 422] TEST END   status=passed duration=17 ms

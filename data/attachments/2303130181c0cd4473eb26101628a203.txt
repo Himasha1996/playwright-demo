@@ -1,7 +1,0 @@
-2026-12-13 08:09:09.976 INFO  [w2 | sorting by price low to high orders the grid] TEST START "Product search and filters > sorting by price low to high orders the grid" project=ui-webkit env=local
-2026-12-13 08:09:10.273 INFO  [w2 | sorting by price low to high orders the grid] STEP START  Open home page
-2026-12-13 08:09:10.726 INFO  [w2 | sorting by price low to high orders the grid] browser GET http://localhost:8091/users/me -> 401
-2026-12-13 08:09:11.015 INFO  [w2 | sorting by price low to high orders the grid] STEP PASS   Open home page (742 ms)
-2026-12-13 08:09:11.016 INFO  [w2 | sorting by price low to high orders the grid] STEP START  Sort by price,asc
-2026-12-13 08:09:11.157 INFO  [w2 | sorting by price low to high orders the grid] STEP PASS   Sort by price,asc (141 ms)
-2026-12-13 08:09:12.197 INFO  [w2 | sorting by price low to high orders the grid] TEST END   status=passed duration=1303 ms

@@ -1,0 +1,20 @@
+2026-12-14 08:44:56.602 INFO  [w1 | a product can be removed from the cart] TEST START "Cart API > a product can be removed from the cart" project=api env=local
+2026-12-14 08:44:56.604 INFO  [w1 | a product can be removed from the cart] STEP START  POST /carts
+2026-12-14 08:44:56.622 INFO  [w1 | a product can be removed from the cart] <-- POST /carts 201 (18 ms)
+2026-12-14 08:44:56.623 INFO  [w1 | a product can be removed from the cart] STEP PASS   POST /carts (19 ms)
+2026-12-14 08:44:56.624 INFO  [w1 | a product can be removed from the cart] STEP START  GET /products/search
+2026-12-14 08:44:56.642 INFO  [w1 | a product can be removed from the cart] <-- GET /products/search {"q":"Combination Pliers"} 200 (18 ms)
+2026-12-14 08:44:56.642 INFO  [w1 | a product can be removed from the cart] STEP PASS   GET /products/search (18 ms)
+2026-12-14 08:44:56.643 INFO  [w1 | a product can be removed from the cart] STEP START  POST /carts/01m9svkxdamm6ca3mvb8ncrngq
+2026-12-14 08:44:56.663 INFO  [w1 | a product can be removed from the cart] <-- POST /carts/01m9svkxdamm6ca3mvb8ncrngq 200 (20 ms)
+2026-12-14 08:44:56.663 INFO  [w1 | a product can be removed from the cart] STEP PASS   POST /carts/01m9svkxdamm6ca3mvb8ncrngq (20 ms)
+2026-12-14 08:44:56.664 INFO  [w1 | a product can be removed from the cart] STEP START  DELETE /carts/01m9svkxdamm6ca3mvb8ncrngq/product/01M9SVJBQ0WXXFPWMR3WT0955Q
+2026-12-14 08:44:56.678 INFO  [w1 | a product can be removed from the cart] <-- DELETE /carts/01m9svkxdamm6ca3mvb8ncrngq/product/01M9SVJBQ0WXXFPWMR3WT0955Q 204 (14 ms)
+2026-12-14 08:44:56.678 INFO  [w1 | a product can be removed from the cart] STEP PASS   DELETE /carts/01m9svkxdamm6ca3mvb8ncrngq/product/01M9SVJBQ0WXXFPWMR3WT0955Q (14 ms)
+2026-12-14 08:44:56.679 INFO  [w1 | a product can be removed from the cart] STEP START  GET /carts/01m9svkxdamm6ca3mvb8ncrngq
+2026-12-14 08:44:56.692 INFO  [w1 | a product can be removed from the cart] <-- GET /carts/01m9svkxdamm6ca3mvb8ncrngq 200 (13 ms)
+2026-12-14 08:44:56.692 INFO  [w1 | a product can be removed from the cart] STEP PASS   GET /carts/01m9svkxdamm6ca3mvb8ncrngq (13 ms)
+2026-12-14 08:44:56.694 INFO  [w1 | a product can be removed from the cart] STEP START  DELETE /carts/01m9svkxdamm6ca3mvb8ncrngq
+2026-12-14 08:44:56.710 INFO  [w1 | a product can be removed from the cart] <-- DELETE /carts/01m9svkxdamm6ca3mvb8ncrngq 204 (16 ms)
+2026-12-14 08:44:56.710 INFO  [w1 | a product can be removed from the cart] STEP PASS   DELETE /carts/01m9svkxdamm6ca3mvb8ncrngq (16 ms)
+2026-12-14 08:44:56.712 INFO  [w1 | a product can be removed from the cart] TEST END   status=passed duration=90 ms
