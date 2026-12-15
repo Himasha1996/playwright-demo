@@ -1,0 +1,5 @@
+2026-12-15 14:50:19.191 INFO  [w2 | home page lists products] TEST START "Product search and filters > home page lists products" project=ui-webkit env=local
+2026-12-15 14:50:19.478 INFO  [w2 | home page lists products] STEP START  Open home page
+2026-12-15 14:50:20.180 INFO  [w2 | home page lists products] browser GET http://localhost:8091/users/me -> 401
+2026-12-15 14:50:20.522 INFO  [w2 | home page lists products] STEP PASS   Open home page (1044 ms)
+2026-12-15 14:50:21.373 INFO  [w2 | home page lists products] TEST END   status=passed duration=1402 ms
