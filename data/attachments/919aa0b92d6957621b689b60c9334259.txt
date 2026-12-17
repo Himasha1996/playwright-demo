@@ -1,0 +1,8 @@
+2026-12-17 01:01:29.174 INFO  [w0 | creating a brand with a duplicate slug returns 409] TEST START "Brands API > creating a brand with a duplicate slug returns 409" project=api env=local
+2026-12-17 01:01:29.266 INFO  [w0 | creating a brand with a duplicate slug returns 409] STEP START  GET /brands
+2026-12-17 01:01:29.284 INFO  [w0 | creating a brand with a duplicate slug returns 409] <-- GET /brands 200 (18 ms)
+2026-12-17 01:01:29.284 INFO  [w0 | creating a brand with a duplicate slug returns 409] STEP PASS   GET /brands (18 ms)
+2026-12-17 01:01:29.285 INFO  [w0 | creating a brand with a duplicate slug returns 409] STEP START  POST /brands
+2026-12-17 01:01:29.299 INFO  [w0 | creating a brand with a duplicate slug returns 409] <-- POST /brands 409 (14 ms)
+2026-12-17 01:01:29.299 INFO  [w0 | creating a brand with a duplicate slug returns 409] STEP PASS   POST /brands (14 ms)
+2026-12-17 01:01:29.302 INFO  [w0 | creating a brand with a duplicate slug returns 409] TEST END   status=passed duration=48 ms
