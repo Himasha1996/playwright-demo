@@ -43,6 +43,12 @@ export class HomePage extends BasePage {
     await this.page.locator('[data-test="search_completed"], [data-test="filter_completed"], [data-test="sorting_completed"]').first().waitFor();
   }
 
+  async scrollToSearch(): Promise<void> {
+    await step('Scroll down to the search bar', async () => {
+      await this.searchInput.scrollIntoViewIfNeeded();
+    });
+  }
+
   async search(term: string): Promise<void> {
     await step(`Search for "${term}"`, async () => {
       await this.searchInput.fill(term);
