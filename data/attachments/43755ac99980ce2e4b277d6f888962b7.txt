@@ -1,0 +1,20 @@
+2026-12-17 23:00:49.019 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] TEST START "Brand persistence > brand create, update and delete via the API are reflected in the DB" project=db env=local
+2026-12-17 23:00:49.149 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP START  POST /brands
+2026-12-17 23:00:49.173 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] <-- POST /brands 201 (23 ms)
+2026-12-17 23:00:49.175 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP PASS   POST /brands (26 ms)
+2026-12-17 23:00:49.177 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP START  DB SELECT name, slug FROM brands WHERE id = ?
+2026-12-17 23:00:49.179 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] DB SELECT name, slug FROM brands WHERE id = ? params=["01ma33s7cfy2sjt2ycv866fr46"] -> 1 row(s) (2 ms)
+2026-12-17 23:00:49.179 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP PASS   DB SELECT name, slug FROM brands WHERE id = ? (2 ms)
+2026-12-17 23:00:49.184 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP START  PUT /brands/01ma33s7cfy2sjt2ycv866fr46
+2026-12-17 23:00:49.198 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] <-- PUT /brands/01ma33s7cfy2sjt2ycv866fr46 200 (14 ms)
+2026-12-17 23:00:49.198 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP PASS   PUT /brands/01ma33s7cfy2sjt2ycv866fr46 (15 ms)
+2026-12-17 23:00:49.199 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP START  DB SELECT name FROM brands WHERE id = ?
+2026-12-17 23:00:49.200 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] DB SELECT name FROM brands WHERE id = ? params=["01ma33s7cfy2sjt2ycv866fr46"] -> 1 row(s) (1 ms)
+2026-12-17 23:00:49.200 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP PASS   DB SELECT name FROM brands WHERE id = ? (1 ms)
+2026-12-17 23:00:49.201 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP START  DELETE /brands/01ma33s7cfy2sjt2ycv866fr46
+2026-12-17 23:00:49.216 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] <-- DELETE /brands/01ma33s7cfy2sjt2ycv866fr46 204 (15 ms)
+2026-12-17 23:00:49.216 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP PASS   DELETE /brands/01ma33s7cfy2sjt2ycv866fr46 (15 ms)
+2026-12-17 23:00:49.217 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP START  DB SELECT id FROM brands WHERE id = ?
+2026-12-17 23:00:49.218 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] DB SELECT id FROM brands WHERE id = ? params=["01ma33s7cfy2sjt2ycv866fr46"] -> 0 row(s) (1 ms)
+2026-12-17 23:00:49.218 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] STEP PASS   DB SELECT id FROM brands WHERE id = ? (1 ms)
+2026-12-17 23:00:49.227 INFO  [w3 | brand create, update and delete via the API are reflected in the DB] TEST END   status=passed duration=81 ms

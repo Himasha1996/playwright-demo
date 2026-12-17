@@ -1,0 +1,8 @@
+2026-12-17 23:01:15.408 INFO  [w3 | wrong password shows an error and stays on login] TEST START "Login > wrong password shows an error and stays on login" project=ui-webkit env=local
+2026-12-17 23:01:15.747 INFO  [w3 | wrong password shows an error and stays on login] STEP START  Open login page
+2026-12-17 23:01:16.307 INFO  [w3 | wrong password shows an error and stays on login] browser GET http://localhost:8091/users/me -> 401
+2026-12-17 23:01:16.485 INFO  [w3 | wrong password shows an error and stays on login] STEP PASS   Open login page (738 ms)
+2026-12-17 23:01:16.486 INFO  [w3 | wrong password shows an error and stays on login] STEP START  Log in as customer@practicesoftwaretesting.com
+2026-12-17 23:01:19.848 INFO  [w3 | wrong password shows an error and stays on login] STEP PASS   Log in as customer@practicesoftwaretesting.com (3362 ms)
+2026-12-17 23:01:19.922 INFO  [w3 | wrong password shows an error and stays on login] browser POST http://localhost:8091/users/login -> 401
+2026-12-17 23:01:20.447 INFO  [w3 | wrong password shows an error and stays on login] TEST END   status=passed duration=4480 ms
