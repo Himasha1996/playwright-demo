@@ -1,0 +1,5 @@
+2026-12-17 03:38:57.539 INFO  [w1 | GET /products returns a paginated list] TEST START "Products API > GET /products returns a paginated list" project=api env=local
+2026-12-17 03:38:57.550 INFO  [w1 | GET /products returns a paginated list] STEP START  GET /products
+2026-12-17 03:38:57.587 INFO  [w1 | GET /products returns a paginated list] <-- GET /products {"page":1} 200 (37 ms)
+2026-12-17 03:38:57.588 INFO  [w1 | GET /products returns a paginated list] STEP PASS   GET /products (38 ms)
+2026-12-17 03:38:57.608 INFO  [w1 | GET /products returns a paginated list] TEST END   status=passed duration=68 ms
