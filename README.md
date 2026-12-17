@@ -4,7 +4,7 @@ End-to-end automation for the **Toolshop** demo app ([practicesoftwaretesting.co
 
 | Layer | What it tests | Tests |
 | --- | --- | --- |
-| **UI** | Login, registration, search, filters, sorting, product details, cart, checkout | 18 |
+| **UI** | Login, registration, search, filters, sorting, product details, cart, checkout | 19 |
 | **API** | Products, users/auth, cart, brands (CRUD), positive and negative cases | 20 |
 | **DB** | Data written by the UI/API lands correctly in MariaDB; catalog integrity checks | 11 |
 
