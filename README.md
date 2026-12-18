@@ -21,6 +21,8 @@ Some tests deliberately cross layers, e.g. *place an order in the UI, then verif
 - [CI/CD (GitHub Actions)](#cicd-github-actions)
 - [Project structure](#project-structure)
 - [Writing a new test](#writing-a-new-test)
+- [Naming conventions](#naming-conventions)
+- [Automating a change request (/develop-automation)](#automating-a-change-request-develop-automation)
 
 ## Quick start
 
@@ -177,3 +179,57 @@ test.describe('Favorites', { tag: ['@ui', '@feature-favorites'] }, () => {
 - Give every test a layer, a `@feature-*` tag and at least one of `@smoke` / `@sanity` / `@regression`.
 - Locate elements by `data-test` (`page.getByTestId('add-to-cart')`); put locators and actions in a page object.
 - Create the data a test needs with a unique id (`uid()`, `buildCustomer()`); never depend on another test.
+
+## Naming conventions
+
+Every change request (CR) is broken into numbered **user flows**, so tests stay traceable as the suite grows.
+
+| Item | Format | Example |
+| --- | --- | --- |
+| CR id | Jira key, else `CR-<YYYYMMDD>-<feature>` | `TOOL-142`, `CR-20261218-checkout` |
+| Feature code | Short upper-case area, reused across CRs | `AUTH`, `CATALOG`, `CART`, `CHECKOUT`, `ADMIN` |
+| User flow id | `UF-<FEATURE>-<NNN>`, never reused or renumbered | `UF-CHECKOUT-007` |
+| User flow name | `<actor> <action> <object> [condition]`, lower case | `guest pays by card with invalid cvv` |
+| Test title | `<UF id>: <flow name>` | `UF-CHECKOUT-007: guest pays by card with invalid cvv` |
+| Tags | layer + `@feature-<feature>` + suite + `@uf-<feature>-<nnn>` + `@cr-<cr-id>` | `@ui @feature-checkout @regression @uf-checkout-007 @cr-tool-142` |
+| Spec file | `tests/<layer>/<feature>/<flow-slug>.spec.ts` | `tests/ui/checkout/card-payment.spec.ts` |
+| Branch | `cr/<cr-id>-<feature>` | `cr/tool-142-checkout` |
+| PR title | `[<CR-ID>] Automate <n> <feature> flows` | `[TOOL-142] Automate 6 checkout flows` |
+| CR record | `docs/crs/<CR-ID>.md`, from `docs/crs/_TEMPLATE.md` | `docs/crs/TOOL-142.md` |
+
+The next flow number is the highest existing `UF-<FEATURE>-` number plus 1 (`grep -r "UF-CHECKOUT-" tests`).
+
+**Risk and suites.** Each flow is scored 1-5 for impact and likelihood; risk = impact x likelihood.
+
+| Risk | Priority | Suites |
+| --- | --- | --- |
+| 15-25 | P1 | `@sanity` + `@regression` (+ `@smoke` for the core happy path) |
+| 8-14 | P2 | `@regression` |
+| 1-7 | P3 | feature run only (`@feature-<feature>`) |
+
+Run one flow or one CR:
+
+```bash
+npx playwright test --grep @uf-checkout-007
+npx playwright test --grep @cr-tool-142
+```
+
+Tests written before this convention (the initial suite) have no `UF` ids; give them one the next time a CR touches them.
+
+## Automating a change request (/develop-automation)
+
+The repo ships a Claude Code skill at `.claude/skills/develop-automation/SKILL.md`. In Claude Code, opened on this repo, run:
+
+```
+/develop-automation TOOL-142
+```
+
+It works through five steps, stopping for human approval at each gate:
+
+1. Collects the CR source (Jira id, email or client message) and lists the user flows.
+2. Ranks the flows by risk, assigns suites, and asks for approval (approve, change or reject).
+3. Implements the approved flows, verifies them locally and opens a PR.
+4. After the PR is merged, runs the CR's tests in GitHub Actions and sends the report for approval.
+5. Acts on the decision (close, fix tests, draft bug reports) and updates the CR record.
+
+Change the process by editing the skill file in a PR, together with any convention it relies on.
