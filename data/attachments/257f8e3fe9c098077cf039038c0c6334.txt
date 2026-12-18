@@ -1,0 +1,8 @@
+2026-12-18 23:01:54.530 INFO  [w2 | search with no match shows "no results"] TEST START "Product search and filters > search with no match shows "no results"" project=ui-firefox env=local
+2026-12-18 23:01:54.812 INFO  [w2 | search with no match shows "no results"] STEP START  Open home page
+2026-12-18 23:01:55.188 INFO  [w2 | search with no match shows "no results"] browser GET http://localhost:8091/users/me -> 401
+2026-12-18 23:01:55.196 INFO  [w2 | search with no match shows "no results"] browser GET http://localhost:8091/users/me -> 401
+2026-12-18 23:01:55.436 INFO  [w2 | search with no match shows "no results"] STEP PASS   Open home page (624 ms)
+2026-12-18 23:01:55.437 INFO  [w2 | search with no match shows "no results"] STEP START  Search for "zzz-no-such-tool"
+2026-12-18 23:01:55.632 INFO  [w2 | search with no match shows "no results"] STEP PASS   Search for "zzz-no-such-tool" (195 ms)
+2026-12-18 23:01:55.779 INFO  [w2 | search with no match shows "no results"] TEST END   status=passed duration=1114 ms
