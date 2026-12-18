@@ -1,8 +1,0 @@
-2026-12-18 04:06:49.266 INFO  [w3 | product count in DB matches the API total] TEST START "Catalog data in the database > product count in DB matches the API total" project=db env=local
-2026-12-18 04:06:49.306 INFO  [w3 | product count in DB matches the API total] STEP START  DB SELECT COUNT(*) AS total FROM products WHERE is_rental = 0
-2026-12-18 04:06:49.309 INFO  [w3 | product count in DB matches the API total] DB SELECT COUNT(*) AS total FROM products WHERE is_rental = 0 params=[] -> 1 row(s) (2 ms)
-2026-12-18 04:06:49.310 INFO  [w3 | product count in DB matches the API total] STEP PASS   DB SELECT COUNT(*) AS total FROM products WHERE is_rental = 0 (4 ms)
-2026-12-18 04:06:49.310 INFO  [w3 | product count in DB matches the API total] STEP START  GET /products
-2026-12-18 04:06:49.356 INFO  [w3 | product count in DB matches the API total] <-- GET /products {} 200 (45 ms)
-2026-12-18 04:06:49.357 INFO  [w3 | product count in DB matches the API total] STEP PASS   GET /products (47 ms)
-2026-12-18 04:06:49.376 INFO  [w3 | product count in DB matches the API total] TEST END   status=passed duration=82 ms
