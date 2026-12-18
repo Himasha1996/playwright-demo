@@ -1,11 +1,16 @@
 ---
 name: "develop-automation"
-description: "Turn a change request (CR) into approved Playwright UI/API/DB tests: analyse, risk-rank, get approval, implement, PR, run in CI and report. Use for /develop-automation followed by a CR."
+description: "Turn a change request (CR), or an existing feature with no CR, into approved Playwright UI/API/DB tests: analyse, risk-rank, get approval, implement, PR, run in CI and report. Use for /develop-automation followed by a CR or feature name."
 ---
 
-# Develop automation for a change request
+# Develop automation for a change request or an existing feature
 
-Run as `/develop-automation <CR>`, for example `/develop-automation checkout` or `/develop-automation TOOL-142`.
+Run as `/develop-automation <CR or feature>`, for example `/develop-automation TOOL-142` or `/develop-automation checkout`.
+
+It works in two modes:
+- **CR mode:** automate what a change request (Jira ticket, email or client message) adds or changes.
+- **Existing-feature mode:** there is no CR, and the goal is to cover a feature as it works today, for example `/develop-automation Filters`. The app itself (UI, API, source and current tests) is the source of truth.
+
 The argument is: `$ARGUMENTS`
 
 The suite lives in **Himasha1996/playwright-demo** (Playwright Test, TypeScript, Toolshop demo app). Read its `README.md` (especially "Naming conventions") before starting. Follow its existing conventions: import `test`/`expect` from `src/fixtures`, use Page Objects in `src/pages`, use `getByTestId` (`data-test`), wrap actions in `step()`, and build unique data with `uid()`/`buildCustomer()`.
@@ -22,7 +27,7 @@ Use these names everywhere: in the CR record, test titles, tags, branches and PR
 
 | Item | Format | Example |
 | --- | --- | --- |
-| CR id | The Jira key if there is one, else `CR-<YYYYMMDD>-<feature>` | `TOOL-142`, `CR-20261218-checkout` |
+| CR id | CR mode: the Jira key if there is one, else `CR-<YYYYMMDD>-<feature>`. Existing-feature mode: `COV-<YYYYMMDD>-<feature>` | `TOOL-142`, `CR-20261218-checkout`, `COV-20261218-filters` |
 | Feature code | Short upper-case area, reused across CRs | `AUTH`, `CATALOG`, `CART`, `CHECKOUT`, `ADMIN` |
 | User flow id | `UF-<FEATURE>-<NNN>` (3-digit, never reused) | `UF-CHECKOUT-007` |
 | User flow name | `<actor> <action> <object> [condition]`, lower case | `guest pays by card with invalid cvv` |
@@ -36,29 +41,40 @@ To find the next free number, grep the repo for `UF-<FEATURE>-` and take the hig
 
 ---
 
-## Phase 1: Get the CR and list the user flows
+## Phase 1: Get the source and list the user flows
 
-1. If `$ARGUMENTS` is empty, or is only a feature name such as `checkout`, ask the person for the CR source. Accept any of:
+1. **Pick the mode.**
+   - If `$ARGUMENTS` is a Jira key, or the person gives a CR source, use **CR mode**.
+   - If `$ARGUMENTS` is a feature name and no CR is mentioned, ask once: "Is there a CR for this, or should I cover the feature as it works today?" If they say there's no CR, or ask to cover the existing feature, use **existing-feature mode**.
+   - If `$ARGUMENTS` is empty, ask for the CR source or a feature name.
+2. **CR mode: get the CR.** Accept any of:
    - **Jira id**: read it with the Atlassian connector. If the connector is missing or expired, offer the connect or reconnect card and also ask them to paste the ticket.
    - **Email**: search the Gmail connector by the subject or sender they give, and confirm with them that you found the right message.
    - **Client message**: ask them to paste it.
 
    Do not invent requirements. Write any ambiguity down as an open question.
-2. Read the current code for that feature: its page objects, specs and API helpers. Grep for `@feature-<feature>` and `UF-<FEATURE>-` to see existing coverage.
-3. List the user flows the CR introduces or changes. For each flow capture:
+3. **Existing-feature mode: map the feature from the app.** Build a short feature map before listing flows:
+   - **UI:** every control in the feature (with its `data-test`), its states (empty, loading, disabled, error) and how it combines with other controls. Read the Angular templates and components in the app source (`testsmith-io/practice-software-testing`, folder `sprint5/UI`), and look at the live page if a browser can reach it.
+   - **API:** the endpoints and query parameters the feature uses (Swagger at `<API>/api/documentation`, and `sprint5/API/routes/api.php`), including validation rules.
+   - **DB:** the tables and columns behind it.
+   - **Current tests:** grep for `@feature-<feature>`, `UF-<FEATURE>-` and the feature's page-object methods.
+
+   Write the map into the record (a "Feature map" section). Behaviour that looks wrong is not a requirement: list it as an open question ("expected or bug?") and resolve it at Gate 1, never by assuming.
+4. **Both modes:** read the current code for that feature (its page objects, specs and API helpers) to see existing coverage, and reuse what is there.
+5. List the user flows: in CR mode, the ones the CR introduces or changes; in existing-feature mode, the ones the feature supports today that are not yet covered, or are covered only partly. For each flow capture:
    - id and name (per the naming convention)
-   - type: new, changed, or regression of something existing
+   - type: new, changed, or regression of something existing (in existing-feature mode: `uncovered`, `partial` or `covered`. Leave `covered` flows out of the work, but list them so the coverage picture is complete)
    - preconditions and test data
    - steps and expected result
    - layers: UI, API, DB (prefer API and DB checks to back up UI flows)
    - existing tests it affects
-4. Include negative and edge flows (validation, permissions, empty states), not only the happy path.
+6. Include negative and edge flows (validation, permissions, empty states), not only the happy path.
 
 ## Phase 2: Rank by risk, assign suites, get approval
 
 Score each flow from 1 to 5 on two factors:
 - **Impact**: money, data loss, security, or blocks a core journey = 5; cosmetic = 1.
-- **Likelihood**: new or heavily changed code, complex logic, or a history of bugs = 5; untouched and stable = 1.
+- **Likelihood**: new or heavily changed code, complex logic, or a history of bugs = 5; untouched and stable = 1. In existing-feature mode, score how likely the flow is to break or hide a defect: many combinations or complex rules, no current test, or an open "expected or bug?" question push it up.
 
 Risk = Impact x Likelihood. Assign priority and suites as follows:
 
@@ -74,7 +90,7 @@ Present one table, sorted by risk from high to low:
 
 | UF id | Flow | Type | Layers | Impact | Likelihood | Risk | Priority | Suites |
 
-Below the table, list the open questions and any existing tests that will change. Write the table to `docs/crs/<CR-ID>.md`.
+Below the table, list the open questions and any existing tests that will change. In existing-feature mode, also offer to give existing tests in the area a UF id (retrofit) so the whole feature follows the convention. Write the table to `docs/crs/<CR-ID>.md`.
 
 **Gate 1:** ask the person to approve. Offer these options:
 - Approve all

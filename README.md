@@ -186,7 +186,7 @@ Every change request (CR) is broken into numbered **user flows**, so tests stay 
 
 | Item | Format | Example |
 | --- | --- | --- |
-| CR id | Jira key, else `CR-<YYYYMMDD>-<feature>` | `TOOL-142`, `CR-20261218-checkout` |
+| CR id | Jira key, else `CR-<YYYYMMDD>-<feature>`; for covering an existing feature with no CR, `COV-<YYYYMMDD>-<feature>` | `TOOL-142`, `CR-20261218-checkout`, `COV-20261218-filters` |
 | Feature code | Short upper-case area, reused across CRs | `AUTH`, `CATALOG`, `CART`, `CHECKOUT`, `ADMIN` |
 | User flow id | `UF-<FEATURE>-<NNN>`, never reused or renumbered | `UF-CHECKOUT-007` |
 | User flow name | `<actor> <action> <object> [condition]`, lower case | `guest pays by card with invalid cvv` |
@@ -221,12 +221,15 @@ Tests written before this convention (the initial suite) have no `UF` ids; give 
 The repo ships a Claude Code skill at `.claude/skills/develop-automation/SKILL.md`. In Claude Code, opened on this repo, run:
 
 ```
-/develop-automation TOOL-142
+/develop-automation TOOL-142     # a change request
+/develop-automation Filters      # an existing feature, no CR
 ```
+
+With a feature name and no CR, it maps the feature from the app itself (UI templates, API routes and Swagger, DB tables, current tests), lists the flows that are not yet covered, and continues the same way. Behaviour that looks wrong is raised as a question, never assumed to be correct.
 
 It works through five steps, stopping for human approval at each gate:
 
-1. Collects the CR source (Jira id, email or client message) and lists the user flows.
+1. Collects the CR source (Jira id, email or client message), or maps the existing feature, and lists the user flows.
 2. Ranks the flows by risk, assigns suites, and asks for approval (approve, change or reject).
 3. Implements the approved flows, verifies them locally and opens a PR.
 4. After the PR is merged, runs the CR's tests in GitHub Actions and sends the report for approval.
