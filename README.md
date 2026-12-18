@@ -62,7 +62,7 @@ Every test carries tags for its **layer**, **feature** and **suite level**:
 | `@smoke` | Critical path, a minute or two. Runs on every pull request. |
 | `@sanity` | Core behaviour of each feature. Runs on every push to `main`. |
 | `@regression` | Everything. Runs nightly on Chromium, Firefox and WebKit. |
-| `@feature-auth` `@feature-catalog` `@feature-cart` `@feature-checkout` `@feature-admin` | Feature area |
+| `@feature-auth` `@feature-catalog` `@feature-filters` `@feature-cart` `@feature-checkout` `@feature-admin` | Feature area |
 | `@ui` `@api` `@db` | Layer (also available as Playwright projects `ui`, `api`, `db`) |
 
 | Goal | Command |

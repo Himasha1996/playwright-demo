@@ -7,7 +7,7 @@
 | Feature | FILTERS (`@feature-filters`) |
 | Source | Existing feature, no CR: `/develop-automation Filters` (Shalika, 2026-12-18) |
 | Requested by | Shalika |
-| Status | Awaiting flow approval |
+| Status | In review (PR open) |
 | Branch / PR | cr/cov-20261218-filters / not opened yet |
 
 ## Summary
@@ -21,7 +21,7 @@ Cover the filters sidebar on the product overview page (home page) of practiceso
   - Brand checkboxes: `data-test="brand-<id>"`.
   - Price range slider (ngx-slider): range 0 to 200, default 1 to 100. Filtering happens when the handle is released.
   - Eco-friendly checkbox: `data-test="eco-friendly-filter"`. Shown only when `localStorage.CO2_SCALE_ENABLED` is not `false`.
-  - On small screens, a "Filters" button (`data-test="filters"`) opens and closes the sidebar.
+  - On small screens, a "Filters" link-button (`a[data-test="filters"]`) opens and closes the sidebar (Bootstrap collapse on `#filters`, which also carries `data-test="filters"`).
   - The grid state is exposed as `data-test="filter_started"` and then `filter_completed`. Empty results show `data-test="no-results"`.
   - The search "X" button resets the price range to 1 to 100.
 - **API**: `GET` or `QUERY /products` with `by_category` (comma-separated ids), `by_brand`, `between=price,<min>,<max>`, `eco_friendly=true`, `is_rental=false`, `page`. Each listing request from the UI always includes `between=price,<min>,<max>`.
@@ -57,16 +57,26 @@ Covered and out of scope: sorting (name and price), covered by `tests/ui/catalog
 1. **Expected or bug?** The price slider defaults to $1-$100, and every listing request sends that range. On the self-hosted copy, 5 of the 50 products cost more than $100 (e.g. Cordless Drill 20V) and never appear until the slider is widened. UF-FILTERS-007 is written to the current behaviour unless told otherwise.
 2. Selecting two brands, or two categories, is assumed to mean "either" (OR), and category plus brand to mean "both" (AND). Tests will assert this.
 3. Product ids and counts differ between the public site and the self-hosted copy, so tests read expected products from the API or DB rather than hard-coding them.
-4. Moving the slider handles is done with the keyboard (arrow keys on the focused handle), which is more stable than dragging the mouse.
+4. Moving the slider handles is done with the keyboard (PageUp/PageDown/End on the focused handle), which is more stable than dragging the mouse.
+5. Found while implementing: the eco-friendly checkbox, the price slider and the search reset button reload the grid without setting the `filter_completed`/`search_completed` marker that category and brand filters set. Tests wait for the products response instead. Not treated as a bug.
 
 ## Existing tests affected
 
-- `tests/ui/catalog/search.spec.ts` "filtering by category shows only that category": moved into `tests/ui/filters/category-filter.spec.ts` as UF-FILTERS-001 (retrofit), if approved.
+- `tests/ui/catalog/search.spec.ts` "filtering by category shows only that category": moved into `tests/ui/filters/category-filter.spec.ts` as UF-FILTERS-001 (retrofit) and now checks the grid against the API instead of matching "hammer" in names.
 
 ## Decisions
 
 | Date | Gate | Decision | By | Notes |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | 1. Flow approval | Approved all 15 flows | Shalika | |
+
+## Local verification (before PR)
+
+| Date | Run | Result |
+| --- | --- | --- |
+| 2026-12-18 | `--grep @cr-cov-20261218-filters`, Chromium, 3 runs in a row | 19/19 passed each time |
+| 2026-12-18 | Same, Chromium + Firefox + WebKit | 47/47 passed |
+| 2026-12-18 | `@smoke` + `@feature-catalog` | 23/23 passed |
 
 ## CI results
 
