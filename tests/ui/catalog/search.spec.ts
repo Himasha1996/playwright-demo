@@ -1,6 +1,7 @@
 import { test, expect } from '../../../src/fixtures';
 
-test.describe('Product search and filters', { tag: ['@ui', '@feature-catalog'] }, () => {
+// Category filtering moved to tests/ui/filters/category-filter.spec.ts (UF-FILTERS-001).
+test.describe('Product search and sorting', { tag: ['@ui', '@feature-catalog'] }, () => {
   test.beforeEach(async ({ homePage }) => {
     await homePage.open();
   });
@@ -22,13 +23,6 @@ test.describe('Product search and filters', { tag: ['@ui', '@feature-catalog'] }
     await homePage.search('zzz-no-such-tool');
     await expect(homePage.noResults).toBeVisible();
     await expect(homePage.productNames).toHaveCount(0);
-  });
-
-  test('filtering by category shows only that category', { tag: ['@regression'] }, async ({ homePage }) => {
-    await homePage.filterByCategory('Hammer');
-    const names = await homePage.names();
-    expect(names.length).toBeGreaterThan(0);
-    for (const name of names) expect(name).toMatch(/hammer/i);
   });
 
   test('sorting by price low to high orders the grid', { tag: ['@regression'] }, async ({ homePage }) => {
