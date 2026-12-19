@@ -1,5 +1,0 @@
-2026-12-18 23:01:21.837 INFO  [w0 | POST /users/login returns a bearer token] TEST START "Users and auth API > POST /users/login returns a bearer token" project=api env=local
-2026-12-18 23:01:21.850 INFO  [w0 | POST /users/login returns a bearer token] STEP START  POST /users/login
-2026-12-18 23:01:21.969 INFO  [w0 | POST /users/login returns a bearer token] <-- POST /users/login 200 (119 ms)
-2026-12-18 23:01:21.969 INFO  [w0 | POST /users/login returns a bearer token] STEP PASS   POST /users/login (119 ms)
-2026-12-18 23:01:21.978 INFO  [w0 | POST /users/login returns a bearer token] TEST END   status=passed duration=139 ms

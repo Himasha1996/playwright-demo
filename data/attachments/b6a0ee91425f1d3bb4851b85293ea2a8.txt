@@ -1,8 +1,0 @@
-2026-12-18 23:01:22.573 INFO  [w1 | GET /products/{id} returns the same product as the list] TEST START "Products API > GET /products/{id} returns the same product as the list" project=api env=local
-2026-12-18 23:01:22.575 INFO  [w1 | GET /products/{id} returns the same product as the list] STEP START  GET /products
-2026-12-18 23:01:22.587 INFO  [w1 | GET /products/{id} returns the same product as the list] <-- GET /products {} 200 (12 ms)
-2026-12-18 23:01:22.587 INFO  [w1 | GET /products/{id} returns the same product as the list] STEP PASS   GET /products (12 ms)
-2026-12-18 23:01:22.588 INFO  [w1 | GET /products/{id} returns the same product as the list] STEP START  GET /products/01MA5P5XBT13TC6ANY0YPEPG5E
-2026-12-18 23:01:22.600 INFO  [w1 | GET /products/{id} returns the same product as the list] <-- GET /products/01MA5P5XBT13TC6ANY0YPEPG5E 200 (12 ms)
-2026-12-18 23:01:22.600 INFO  [w1 | GET /products/{id} returns the same product as the list] STEP PASS   GET /products/01MA5P5XBT13TC6ANY0YPEPG5E (12 ms)
-2026-12-18 23:01:22.603 INFO  [w1 | GET /products/{id} returns the same product as the list] TEST END   status=passed duration=29 ms
