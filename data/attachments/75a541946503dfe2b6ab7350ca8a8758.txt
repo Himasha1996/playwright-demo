@@ -1,0 +1,5 @@
+2026-12-20 22:44:21.206 INFO  [w0 | GET /products/search finds products by name] TEST START "Products API > GET /products/search finds products by name" project=api env=local
+2026-12-20 22:44:21.209 INFO  [w0 | GET /products/search finds products by name] STEP START  GET /products/search
+2026-12-20 22:44:21.234 INFO  [w0 | GET /products/search finds products by name] <-- GET /products/search {"q":"hammer"} 200 (25 ms)
+2026-12-20 22:44:21.234 INFO  [w0 | GET /products/search finds products by name] STEP PASS   GET /products/search (25 ms)
+2026-12-20 22:44:21.242 INFO  [w0 | GET /products/search finds products by name] TEST END   status=passed duration=34 ms

@@ -1,0 +1,19 @@
+2026-12-20 22:44:19.769 INFO  [w3 | deleting the only product empties the cart] TEST START "Shopping cart > deleting the only product empties the cart" project=ui env=local
+2026-12-20 22:44:19.812 INFO  [w3 | deleting the only product empties the cart] STEP START  GET /products/search
+2026-12-20 22:44:19.832 INFO  [w3 | deleting the only product empties the cart] <-- GET /products/search {"q":"Combination Pliers"} 200 (20 ms)
+2026-12-20 22:44:19.833 INFO  [w3 | deleting the only product empties the cart] STEP PASS   GET /products/search (21 ms)
+2026-12-20 22:44:19.836 INFO  [w3 | deleting the only product empties the cart] STEP START  Open product page 01MAASZPYTCV20XQ6KWBBB916Y
+2026-12-20 22:44:20.188 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-20 22:44:20.209 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-20 22:44:20.345 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Open product page 01MAASZPYTCV20XQ6KWBBB916Y (509 ms)
+2026-12-20 22:44:20.345 INFO  [w3 | deleting the only product empties the cart] STEP START  Add 1 to cart
+2026-12-20 22:44:20.560 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Add 1 to cart (215 ms)
+2026-12-20 22:44:20.560 INFO  [w3 | deleting the only product empties the cart] STEP START  Open cart
+2026-12-20 22:44:20.742 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Open cart (182 ms)
+2026-12-20 22:44:20.743 INFO  [w3 | deleting the only product empties the cart] STEP START  Remove "Combination Pliers" from cart
+2026-12-20 22:44:20.760 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-20 22:44:20.760 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-20 22:44:20.885 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-20 22:44:20.898 INFO  [w3 | deleting the only product empties the cart] browser GET http://localhost:8091/users/me -> 401
+2026-12-20 22:44:21.050 INFO  [w3 | deleting the only product empties the cart] STEP PASS   Remove "Combination Pliers" from cart (307 ms)
+2026-12-20 22:44:21.299 INFO  [w3 | deleting the only product empties the cart] TEST END   status=passed duration=1392 ms
