@@ -1,0 +1,10 @@
+2026-12-22 01:48:04.571 INFO  [w3 | new customer can register and then log in] TEST START "Registration > new customer can register and then log in" project=ui-webkit env=local
+2026-12-22 01:48:04.930 INFO  [w3 | new customer can register and then log in] STEP START  Open registration page
+2026-12-22 01:48:05.623 INFO  [w3 | new customer can register and then log in] browser GET http://localhost:8091/users/me -> 401
+2026-12-22 01:48:05.995 INFO  [w3 | new customer can register and then log in] STEP PASS   Open registration page (1065 ms)
+2026-12-22 01:48:05.995 INFO  [w3 | new customer can register and then log in] STEP START  Register pw.auto.cb711876@example.com
+2026-12-22 01:48:07.892 INFO  [w3 | new customer can register and then log in] STEP PASS   Register pw.auto.cb711876@example.com (1897 ms)
+2026-12-22 01:48:08.432 INFO  [w3 | new customer can register and then log in] STEP START  Log in as pw.auto.cb711876@example.com
+2026-12-22 01:48:08.663 INFO  [w3 | new customer can register and then log in] browser GET http://localhost:8091/users/me -> 401
+2026-12-22 01:48:09.137 INFO  [w3 | new customer can register and then log in] STEP PASS   Log in as pw.auto.cb711876@example.com (705 ms)
+2026-12-22 01:48:10.465 INFO  [w3 | new customer can register and then log in] TEST END   status=passed duration=5390 ms
