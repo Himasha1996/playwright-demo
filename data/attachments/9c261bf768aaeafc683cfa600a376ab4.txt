@@ -1,9 +1,0 @@
-2026-12-22 23:58:21.876 INFO  [w3 | registering with an existing email is rejected] TEST START "Registration > registering with an existing email is rejected" project=ui-firefox env=local
-2026-12-22 23:58:22.222 INFO  [w3 | registering with an existing email is rejected] STEP START  Open registration page
-2026-12-22 23:58:22.611 INFO  [w3 | registering with an existing email is rejected] browser GET http://localhost:8091/users/me -> 401
-2026-12-22 23:58:22.615 INFO  [w3 | registering with an existing email is rejected] browser GET http://localhost:8091/users/me -> 401
-2026-12-22 23:58:22.819 INFO  [w3 | registering with an existing email is rejected] STEP PASS   Open registration page (597 ms)
-2026-12-22 23:58:22.820 INFO  [w3 | registering with an existing email is rejected] STEP START  Register customer@practicesoftwaretesting.com
-2026-12-22 23:58:23.321 INFO  [w3 | registering with an existing email is rejected] STEP PASS   Register customer@practicesoftwaretesting.com (501 ms)
-2026-12-22 23:58:23.406 INFO  [w3 | registering with an existing email is rejected] browser POST http://localhost:8091/users/register -> 409
-2026-12-22 23:58:23.662 INFO  [w3 | registering with an existing email is rejected] TEST END   status=passed duration=1639 ms
