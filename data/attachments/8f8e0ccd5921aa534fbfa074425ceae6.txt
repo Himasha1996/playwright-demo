@@ -1,0 +1,8 @@
+2026-12-24 23:44:44.375 INFO  [w3 | filtering by category shows only that category] TEST START "Product search and filters > filtering by category shows only that category" project=ui-firefox env=local
+2026-12-24 23:44:44.753 INFO  [w3 | filtering by category shows only that category] STEP START  Open home page
+2026-12-24 23:44:45.288 INFO  [w3 | filtering by category shows only that category] browser GET http://localhost:8091/users/me -> 401
+2026-12-24 23:44:45.292 INFO  [w3 | filtering by category shows only that category] browser GET http://localhost:8091/users/me -> 401
+2026-12-24 23:44:45.612 INFO  [w3 | filtering by category shows only that category] STEP PASS   Open home page (859 ms)
+2026-12-24 23:44:45.614 INFO  [w3 | filtering by category shows only that category] STEP START  Filter by category "Hammer"
+2026-12-24 23:44:45.805 INFO  [w3 | filtering by category shows only that category] STEP PASS   Filter by category "Hammer" (191 ms)
+2026-12-24 23:44:46.018 INFO  [w3 | filtering by category shows only that category] TEST END   status=passed duration=1473 ms

@@ -1,0 +1,17 @@
+2026-12-24 23:44:25.159 INFO  [w1 | a product added to a cart is returned with its quantity] TEST START "Cart API > a product added to a cart is returned with its quantity" project=api env=local
+2026-12-24 23:44:25.162 INFO  [w1 | a product added to a cart is returned with its quantity] STEP START  POST /carts
+2026-12-24 23:44:25.175 INFO  [w1 | a product added to a cart is returned with its quantity] <-- POST /carts 201 (13 ms)
+2026-12-24 23:44:25.175 INFO  [w1 | a product added to a cart is returned with its quantity] STEP PASS   POST /carts (13 ms)
+2026-12-24 23:44:25.177 INFO  [w1 | a product added to a cart is returned with its quantity] STEP START  GET /products/search
+2026-12-24 23:44:25.194 INFO  [w1 | a product added to a cart is returned with its quantity] <-- GET /products/search {"q":"Combination Pliers"} 200 (17 ms)
+2026-12-24 23:44:25.195 INFO  [w1 | a product added to a cart is returned with its quantity] STEP PASS   GET /products/search (18 ms)
+2026-12-24 23:44:25.196 INFO  [w1 | a product added to a cart is returned with its quantity] STEP START  POST /carts/01man7232m2s4jvm29zk72rbsx
+2026-12-24 23:44:25.212 INFO  [w1 | a product added to a cart is returned with its quantity] <-- POST /carts/01man7232m2s4jvm29zk72rbsx 200 (16 ms)
+2026-12-24 23:44:25.213 INFO  [w1 | a product added to a cart is returned with its quantity] STEP PASS   POST /carts/01man7232m2s4jvm29zk72rbsx (17 ms)
+2026-12-24 23:44:25.213 INFO  [w1 | a product added to a cart is returned with its quantity] STEP START  GET /carts/01man7232m2s4jvm29zk72rbsx
+2026-12-24 23:44:25.224 INFO  [w1 | a product added to a cart is returned with its quantity] <-- GET /carts/01man7232m2s4jvm29zk72rbsx 200 (11 ms)
+2026-12-24 23:44:25.224 INFO  [w1 | a product added to a cart is returned with its quantity] STEP PASS   GET /carts/01man7232m2s4jvm29zk72rbsx (11 ms)
+2026-12-24 23:44:25.226 INFO  [w1 | a product added to a cart is returned with its quantity] STEP START  DELETE /carts/01man7232m2s4jvm29zk72rbsx
+2026-12-24 23:44:25.236 INFO  [w1 | a product added to a cart is returned with its quantity] <-- DELETE /carts/01man7232m2s4jvm29zk72rbsx 204 (10 ms)
+2026-12-24 23:44:25.236 INFO  [w1 | a product added to a cart is returned with its quantity] STEP PASS   DELETE /carts/01man7232m2s4jvm29zk72rbsx (10 ms)
+2026-12-24 23:44:25.237 INFO  [w1 | a product added to a cart is returned with its quantity] TEST END   status=passed duration=66 ms
