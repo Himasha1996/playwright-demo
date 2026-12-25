@@ -1,0 +1,20 @@
+2026-12-25 23:33:03.231 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] TEST START "Brands API > a brand can be created, updated and deleted (CRUD)" project=api env=local
+2026-12-25 23:33:03.311 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP START  POST /brands
+2026-12-25 23:33:03.327 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] <-- POST /brands 201 (16 ms)
+2026-12-25 23:33:03.327 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP PASS   POST /brands (16 ms)
+2026-12-25 23:33:03.328 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP START  GET /brands/01maqrt06v57vfyzc08dw6dq07
+2026-12-25 23:33:03.348 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] <-- GET /brands/01maqrt06v57vfyzc08dw6dq07 200 (20 ms)
+2026-12-25 23:33:03.348 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP PASS   GET /brands/01maqrt06v57vfyzc08dw6dq07 (20 ms)
+2026-12-25 23:33:03.349 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP START  PUT /brands/01maqrt06v57vfyzc08dw6dq07
+2026-12-25 23:33:03.363 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] <-- PUT /brands/01maqrt06v57vfyzc08dw6dq07 200 (14 ms)
+2026-12-25 23:33:03.363 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP PASS   PUT /brands/01maqrt06v57vfyzc08dw6dq07 (14 ms)
+2026-12-25 23:33:03.363 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP START  GET /brands/01maqrt06v57vfyzc08dw6dq07
+2026-12-25 23:33:03.375 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] <-- GET /brands/01maqrt06v57vfyzc08dw6dq07 200 (11 ms)
+2026-12-25 23:33:03.375 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP PASS   GET /brands/01maqrt06v57vfyzc08dw6dq07 (12 ms)
+2026-12-25 23:33:03.376 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP START  DELETE /brands/01maqrt06v57vfyzc08dw6dq07
+2026-12-25 23:33:03.390 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] <-- DELETE /brands/01maqrt06v57vfyzc08dw6dq07 204 (14 ms)
+2026-12-25 23:33:03.390 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP PASS   DELETE /brands/01maqrt06v57vfyzc08dw6dq07 (14 ms)
+2026-12-25 23:33:03.391 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP START  GET /brands/01maqrt06v57vfyzc08dw6dq07
+2026-12-25 23:33:03.402 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] <-- GET /brands/01maqrt06v57vfyzc08dw6dq07 404 (11 ms)
+2026-12-25 23:33:03.402 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] STEP PASS   GET /brands/01maqrt06v57vfyzc08dw6dq07 (11 ms)
+2026-12-25 23:33:03.404 INFO  [w1 | a brand can be created, updated and deleted (CRUD)] TEST END   status=passed duration=99 ms

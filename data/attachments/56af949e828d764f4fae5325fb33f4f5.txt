@@ -1,0 +1,15 @@
+2026-12-25 23:33:18.444 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] TEST START "Search for bolts > searching "Bolt" shows 2 products and opens Bolt Cutters" project=ui-firefox env=local
+2026-12-25 23:33:18.735 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  GET /products/search
+2026-12-25 23:33:18.761 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] <-- GET /products/search {"q":"Bolt Cutters"} 200 (26 ms)
+2026-12-25 23:33:18.761 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   GET /products/search (26 ms)
+2026-12-25 23:33:18.762 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Open home page
+2026-12-25 23:33:19.194 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] browser GET http://localhost:8091/users/me -> 401
+2026-12-25 23:33:19.197 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] browser GET http://localhost:8091/users/me -> 401
+2026-12-25 23:33:19.568 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Open home page (806 ms)
+2026-12-25 23:33:19.568 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Scroll down to the search bar
+2026-12-25 23:33:19.732 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Scroll down to the search bar (164 ms)
+2026-12-25 23:33:19.733 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Search for "Bolt"
+2026-12-25 23:33:19.917 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Search for "Bolt" (184 ms)
+2026-12-25 23:33:19.938 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Open product "Bolt Cutters"
+2026-12-25 23:33:20.124 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Open product "Bolt Cutters" (186 ms)
+2026-12-25 23:33:20.590 INFO  [w3 | searching "Bolt" shows 2 products and opens Bolt Cutters] TEST END   status=passed duration=1762 ms

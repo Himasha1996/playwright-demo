@@ -1,8 +1,0 @@
-2026-12-24 23:44:25.412 INFO  [w1 | GET /products filtered by category only returns that category] TEST START "Products API > GET /products filtered by category only returns that category" project=api env=local
-2026-12-24 23:44:25.413 INFO  [w1 | GET /products filtered by category only returns that category] STEP START  GET /categories/tree
-2026-12-24 23:44:25.425 INFO  [w1 | GET /products filtered by category only returns that category] <-- GET /categories/tree 200 (12 ms)
-2026-12-24 23:44:25.425 INFO  [w1 | GET /products filtered by category only returns that category] STEP PASS   GET /categories/tree (12 ms)
-2026-12-24 23:44:25.425 INFO  [w1 | GET /products filtered by category only returns that category] STEP START  GET /products
-2026-12-24 23:44:25.438 INFO  [w1 | GET /products filtered by category only returns that category] <-- GET /products {"by_category":"01MAN70MRH857GHTSP8HDEQJ5Z"} 200 (12 ms)
-2026-12-24 23:44:25.438 INFO  [w1 | GET /products filtered by category only returns that category] STEP PASS   GET /products (13 ms)
-2026-12-24 23:44:25.441 INFO  [w1 | GET /products filtered by category only returns that category] TEST END   status=passed duration=27 ms

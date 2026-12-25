@@ -1,0 +1,14 @@
+2026-12-25 23:33:37.857 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] TEST START "Search for bolts > searching "Bolt" shows 2 products and opens Bolt Cutters" project=ui-webkit env=local
+2026-12-25 23:33:38.288 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  GET /products/search
+2026-12-25 23:33:38.433 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] <-- GET /products/search {"q":"Bolt Cutters"} 200 (144 ms)
+2026-12-25 23:33:38.434 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   GET /products/search (146 ms)
+2026-12-25 23:33:38.435 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Open home page
+2026-12-25 23:33:38.857 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] browser GET http://localhost:8091/users/me -> 401
+2026-12-25 23:33:39.284 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Open home page (849 ms)
+2026-12-25 23:33:39.285 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Scroll down to the search bar
+2026-12-25 23:33:39.698 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Scroll down to the search bar (413 ms)
+2026-12-25 23:33:39.700 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Search for "Bolt"
+2026-12-25 23:33:40.105 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Search for "Bolt" (405 ms)
+2026-12-25 23:33:40.132 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Open product "Bolt Cutters"
+2026-12-25 23:33:40.722 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Open product "Bolt Cutters" (590 ms)
+2026-12-25 23:33:41.944 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] TEST END   status=passed duration=2925 ms

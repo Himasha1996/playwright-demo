@@ -1,0 +1,13 @@
+2026-12-25 23:32:58.200 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] TEST START "Customer data in the database > a customer registered via the UI is stored in the database (UI + DB)" project=db env=local
+2026-12-25 23:32:58.449 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP START  Open registration page
+2026-12-25 23:32:59.156 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2026-12-25 23:32:59.178 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2026-12-25 23:32:59.501 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP PASS   Open registration page (1052 ms)
+2026-12-25 23:32:59.502 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP START  Register pw.auto.98b9ec35@example.com
+2026-12-25 23:33:00.292 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP PASS   Register pw.auto.98b9ec35@example.com (790 ms)
+2026-12-25 23:33:00.666 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP START  DB SELECT email, first_name, last_name FROM users WHERE email = ?
+2026-12-25 23:33:00.669 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] DB SELECT email, first_name, last_name FROM users WHERE email = ? params=["pw.auto.98b9ec35@example.com"] -> 1 row(s) (3 ms)
+2026-12-25 23:33:00.669 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP PASS   DB SELECT email, first_name, last_name FROM users WHERE email = ? (3 ms)
+2026-12-25 23:33:00.755 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2026-12-25 23:33:00.759 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2026-12-25 23:33:01.056 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] TEST END   status=passed duration=2356 ms
