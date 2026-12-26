@@ -1,0 +1,11 @@
+2026-12-26 22:59:31.789 INFO  [w1 | POST /users/register creates a customer who can log in] TEST START "Users and auth API > POST /users/register creates a customer who can log in" project=api env=local
+2026-12-26 22:59:31.791 INFO  [w1 | POST /users/register creates a customer who can log in] STEP START  POST /users/register
+2026-12-26 22:59:32.080 INFO  [w1 | POST /users/register creates a customer who can log in] <-- POST /users/register 201 (289 ms)
+2026-12-26 22:59:32.080 INFO  [w1 | POST /users/register creates a customer who can log in] STEP PASS   POST /users/register (289 ms)
+2026-12-26 22:59:32.083 INFO  [w1 | POST /users/register creates a customer who can log in] STEP START  POST /users/login
+2026-12-26 22:59:32.161 INFO  [w1 | POST /users/register creates a customer who can log in] <-- POST /users/login 200 (77 ms)
+2026-12-26 22:59:32.161 INFO  [w1 | POST /users/register creates a customer who can log in] STEP PASS   POST /users/login (78 ms)
+2026-12-26 22:59:32.163 INFO  [w1 | POST /users/register creates a customer who can log in] STEP START  GET /users/me
+2026-12-26 22:59:32.178 INFO  [w1 | POST /users/register creates a customer who can log in] <-- GET /users/me 200 (15 ms)
+2026-12-26 22:59:32.178 INFO  [w1 | POST /users/register creates a customer who can log in] STEP PASS   GET /users/me (15 ms)
+2026-12-26 22:59:32.181 INFO  [w1 | POST /users/register creates a customer who can log in] TEST END   status=passed duration=390 ms
