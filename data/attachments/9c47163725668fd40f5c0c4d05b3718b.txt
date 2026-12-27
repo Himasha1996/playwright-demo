@@ -1,0 +1,23 @@
+2026-12-27 23:11:22.521 INFO  [w2 | cart items added via the API are persisted with the right quantity] TEST START "Cart persistence > cart items added via the API are persisted with the right quantity" project=db env=local
+2026-12-27 23:11:22.544 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP START  POST /carts
+2026-12-27 23:11:22.573 INFO  [w2 | cart items added via the API are persisted with the right quantity] <-- POST /carts 201 (29 ms)
+2026-12-27 23:11:22.574 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP PASS   POST /carts (30 ms)
+2026-12-27 23:11:22.579 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP START  GET /products/search
+2026-12-27 23:11:22.595 INFO  [w2 | cart items added via the API are persisted with the right quantity] <-- GET /products/search {"q":"Combination Pliers"} 200 (15 ms)
+2026-12-27 23:11:22.595 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP PASS   GET /products/search (16 ms)
+2026-12-27 23:11:22.598 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP START  POST /carts/01mawwbqy6xqe8nxc14bs1p74c
+2026-12-27 23:11:22.615 INFO  [w2 | cart items added via the API are persisted with the right quantity] <-- POST /carts/01mawwbqy6xqe8nxc14bs1p74c 200 (17 ms)
+2026-12-27 23:11:22.616 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP PASS   POST /carts/01mawwbqy6xqe8nxc14bs1p74c (18 ms)
+2026-12-27 23:11:22.617 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP START  DB SELECT product_id, quantity FROM cart_items WHERE cart_id = ?
+2026-12-27 23:11:22.619 INFO  [w2 | cart items added via the API are persisted with the right quantity] DB SELECT product_id, quantity FROM cart_items WHERE cart_id = ? params=["01mawwbqy6xqe8nxc14bs1p74c"] -> 1 row(s) (2 ms)
+2026-12-27 23:11:22.619 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP PASS   DB SELECT product_id, quantity FROM cart_items WHERE cart_id = ? (2 ms)
+2026-12-27 23:11:22.624 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP START  DELETE /carts/01mawwbqy6xqe8nxc14bs1p74c
+2026-12-27 23:11:22.637 INFO  [w2 | cart items added via the API are persisted with the right quantity] <-- DELETE /carts/01mawwbqy6xqe8nxc14bs1p74c 204 (13 ms)
+2026-12-27 23:11:22.638 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP PASS   DELETE /carts/01mawwbqy6xqe8nxc14bs1p74c (14 ms)
+2026-12-27 23:11:22.638 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP START  DB SELECT id FROM carts WHERE id = ?
+2026-12-27 23:11:22.639 INFO  [w2 | cart items added via the API are persisted with the right quantity] DB SELECT id FROM carts WHERE id = ? params=["01mawwbqy6xqe8nxc14bs1p74c"] -> 0 row(s) (1 ms)
+2026-12-27 23:11:22.639 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP PASS   DB SELECT id FROM carts WHERE id = ? (1 ms)
+2026-12-27 23:11:22.641 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP START  DB SELECT id FROM cart_items WHERE cart_id = ?
+2026-12-27 23:11:22.642 INFO  [w2 | cart items added via the API are persisted with the right quantity] DB SELECT id FROM cart_items WHERE cart_id = ? params=["01mawwbqy6xqe8nxc14bs1p74c"] -> 0 row(s) (1 ms)
+2026-12-27 23:11:22.642 INFO  [w2 | cart items added via the API are persisted with the right quantity] STEP PASS   DB SELECT id FROM cart_items WHERE cart_id = ? (1 ms)
+2026-12-27 23:11:22.648 INFO  [w2 | cart items added via the API are persisted with the right quantity] TEST END   status=passed duration=110 ms
