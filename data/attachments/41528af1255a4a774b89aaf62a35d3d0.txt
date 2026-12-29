@@ -1,8 +1,0 @@
-2026-12-27 23:11:44.093 INFO  [w3 | clicking a product on the home page opens its details] TEST START "Product details > clicking a product on the home page opens its details" project=ui env=local
-2026-12-27 23:11:44.165 INFO  [w3 | clicking a product on the home page opens its details] STEP START  Open home page
-2026-12-27 23:11:44.604 INFO  [w3 | clicking a product on the home page opens its details] browser GET http://localhost:8091/users/me -> 401
-2026-12-27 23:11:44.608 INFO  [w3 | clicking a product on the home page opens its details] browser GET http://localhost:8091/users/me -> 401
-2026-12-27 23:11:44.897 INFO  [w3 | clicking a product on the home page opens its details] STEP PASS   Open home page (732 ms)
-2026-12-27 23:11:45.016 INFO  [w3 | clicking a product on the home page opens its details] STEP START  Open product "Combination Pliers"
-2026-12-27 23:11:45.358 INFO  [w3 | clicking a product on the home page opens its details] STEP PASS   Open product "Combination Pliers" (342 ms)
-2026-12-27 23:11:45.769 INFO  [w3 | clicking a product on the home page opens its details] TEST END   status=passed duration=1279 ms

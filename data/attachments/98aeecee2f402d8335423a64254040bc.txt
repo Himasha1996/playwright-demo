@@ -1,0 +1,15 @@
+2026-12-29 02:37:02.968 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] TEST START "Search for bolts > searching "Bolt" shows 2 products and opens Bolt Cutters" project=ui-firefox env=local
+2026-12-29 02:37:03.281 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  GET /products/search
+2026-12-29 02:37:03.328 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] <-- GET /products/search {"q":"Bolt Cutters"} 200 (46 ms)
+2026-12-29 02:37:03.328 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   GET /products/search (47 ms)
+2026-12-29 02:37:03.330 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Open home page
+2026-12-29 02:37:03.762 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] browser GET http://localhost:8091/users/me -> 401
+2026-12-29 02:37:03.773 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] browser GET http://localhost:8091/users/me -> 401
+2026-12-29 02:37:04.096 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Open home page (766 ms)
+2026-12-29 02:37:04.098 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Scroll down to the search bar
+2026-12-29 02:37:04.232 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Scroll down to the search bar (134 ms)
+2026-12-29 02:37:04.233 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Search for "Bolt"
+2026-12-29 02:37:04.413 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Search for "Bolt" (180 ms)
+2026-12-29 02:37:04.431 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP START  Open product "Bolt Cutters"
+2026-12-29 02:37:04.530 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] STEP PASS   Open product "Bolt Cutters" (99 ms)
+2026-12-29 02:37:04.865 INFO  [w2 | searching "Bolt" shows 2 products and opens Bolt Cutters] TEST END   status=passed duration=1689 ms
