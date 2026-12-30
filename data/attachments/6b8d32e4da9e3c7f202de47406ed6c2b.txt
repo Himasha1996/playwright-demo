@@ -1,8 +1,0 @@
-2026-12-29 02:36:29.906 INFO  [w0 | sorting by price low to high orders the grid] TEST START "Product search and filters > sorting by price low to high orders the grid" project=ui-firefox env=local
-2026-12-29 02:36:31.509 INFO  [w0 | sorting by price low to high orders the grid] STEP START  Open home page
-2026-12-29 02:36:32.564 INFO  [w0 | sorting by price low to high orders the grid] browser GET http://localhost:8091/users/me -> 401
-2026-12-29 02:36:32.565 INFO  [w0 | sorting by price low to high orders the grid] browser GET http://localhost:8091/users/me -> 401
-2026-12-29 02:36:33.591 INFO  [w0 | sorting by price low to high orders the grid] STEP PASS   Open home page (2082 ms)
-2026-12-29 02:36:33.596 INFO  [w0 | sorting by price low to high orders the grid] STEP START  Sort by price,asc
-2026-12-29 02:36:33.760 INFO  [w0 | sorting by price low to high orders the grid] STEP PASS   Sort by price,asc (164 ms)
-2026-12-29 02:36:34.215 INFO  [w0 | sorting by price low to high orders the grid] TEST END   status=passed duration=3481 ms

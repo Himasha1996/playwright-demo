@@ -1,0 +1,20 @@
+2026-12-30 00:57:47.840 INFO  [w1 | adding the same product again increases its quantity] TEST START "Cart API > adding the same product again increases its quantity" project=api env=local
+2026-12-30 00:57:47.842 INFO  [w1 | adding the same product again increases its quantity] STEP START  POST /carts
+2026-12-30 00:57:47.856 INFO  [w1 | adding the same product again increases its quantity] <-- POST /carts 201 (13 ms)
+2026-12-30 00:57:47.856 INFO  [w1 | adding the same product again increases its quantity] STEP PASS   POST /carts (14 ms)
+2026-12-30 00:57:47.858 INFO  [w1 | adding the same product again increases its quantity] STEP START  GET /products/search
+2026-12-30 00:57:47.869 INFO  [w1 | adding the same product again increases its quantity] <-- GET /products/search {"q":"Combination Pliers"} 200 (11 ms)
+2026-12-30 00:57:47.869 INFO  [w1 | adding the same product again increases its quantity] STEP PASS   GET /products/search (11 ms)
+2026-12-30 00:57:47.870 INFO  [w1 | adding the same product again increases its quantity] STEP START  POST /carts/01mb2781jcwf2y3tt48qh1gvmm
+2026-12-30 00:57:47.884 INFO  [w1 | adding the same product again increases its quantity] <-- POST /carts/01mb2781jcwf2y3tt48qh1gvmm 200 (14 ms)
+2026-12-30 00:57:47.884 INFO  [w1 | adding the same product again increases its quantity] STEP PASS   POST /carts/01mb2781jcwf2y3tt48qh1gvmm (14 ms)
+2026-12-30 00:57:47.884 INFO  [w1 | adding the same product again increases its quantity] STEP START  POST /carts/01mb2781jcwf2y3tt48qh1gvmm
+2026-12-30 00:57:47.898 INFO  [w1 | adding the same product again increases its quantity] <-- POST /carts/01mb2781jcwf2y3tt48qh1gvmm 200 (14 ms)
+2026-12-30 00:57:47.899 INFO  [w1 | adding the same product again increases its quantity] STEP PASS   POST /carts/01mb2781jcwf2y3tt48qh1gvmm (15 ms)
+2026-12-30 00:57:47.899 INFO  [w1 | adding the same product again increases its quantity] STEP START  GET /carts/01mb2781jcwf2y3tt48qh1gvmm
+2026-12-30 00:57:47.909 INFO  [w1 | adding the same product again increases its quantity] <-- GET /carts/01mb2781jcwf2y3tt48qh1gvmm 200 (10 ms)
+2026-12-30 00:57:47.909 INFO  [w1 | adding the same product again increases its quantity] STEP PASS   GET /carts/01mb2781jcwf2y3tt48qh1gvmm (10 ms)
+2026-12-30 00:57:47.911 INFO  [w1 | adding the same product again increases its quantity] STEP START  DELETE /carts/01mb2781jcwf2y3tt48qh1gvmm
+2026-12-30 00:57:47.923 INFO  [w1 | adding the same product again increases its quantity] <-- DELETE /carts/01mb2781jcwf2y3tt48qh1gvmm 204 (12 ms)
+2026-12-30 00:57:47.923 INFO  [w1 | adding the same product again increases its quantity] STEP PASS   DELETE /carts/01mb2781jcwf2y3tt48qh1gvmm (12 ms)
+2026-12-30 00:57:47.925 INFO  [w1 | adding the same product again increases its quantity] TEST END   status=passed duration=71 ms

@@ -1,0 +1,17 @@
+2026-12-30 00:57:47.819 INFO  [w0 | a product added to a cart is returned with its quantity] TEST START "Cart API > a product added to a cart is returned with its quantity" project=api env=local
+2026-12-30 00:57:47.826 INFO  [w0 | a product added to a cart is returned with its quantity] STEP START  POST /carts
+2026-12-30 00:57:47.842 INFO  [w0 | a product added to a cart is returned with its quantity] <-- POST /carts 201 (16 ms)
+2026-12-30 00:57:47.842 INFO  [w0 | a product added to a cart is returned with its quantity] STEP PASS   POST /carts (16 ms)
+2026-12-30 00:57:47.844 INFO  [w0 | a product added to a cart is returned with its quantity] STEP START  GET /products/search
+2026-12-30 00:57:47.864 INFO  [w0 | a product added to a cart is returned with its quantity] <-- GET /products/search {"q":"Combination Pliers"} 200 (20 ms)
+2026-12-30 00:57:47.864 INFO  [w0 | a product added to a cart is returned with its quantity] STEP PASS   GET /products/search (20 ms)
+2026-12-30 00:57:47.866 INFO  [w0 | a product added to a cart is returned with its quantity] STEP START  POST /carts/01mb2781hybzgmm79dmgemx7cz
+2026-12-30 00:57:47.882 INFO  [w0 | a product added to a cart is returned with its quantity] <-- POST /carts/01mb2781hybzgmm79dmgemx7cz 200 (16 ms)
+2026-12-30 00:57:47.882 INFO  [w0 | a product added to a cart is returned with its quantity] STEP PASS   POST /carts/01mb2781hybzgmm79dmgemx7cz (16 ms)
+2026-12-30 00:57:47.883 INFO  [w0 | a product added to a cart is returned with its quantity] STEP START  GET /carts/01mb2781hybzgmm79dmgemx7cz
+2026-12-30 00:57:47.894 INFO  [w0 | a product added to a cart is returned with its quantity] <-- GET /carts/01mb2781hybzgmm79dmgemx7cz 200 (11 ms)
+2026-12-30 00:57:47.894 INFO  [w0 | a product added to a cart is returned with its quantity] STEP PASS   GET /carts/01mb2781hybzgmm79dmgemx7cz (11 ms)
+2026-12-30 00:57:47.896 INFO  [w0 | a product added to a cart is returned with its quantity] STEP START  DELETE /carts/01mb2781hybzgmm79dmgemx7cz
+2026-12-30 00:57:47.907 INFO  [w0 | a product added to a cart is returned with its quantity] <-- DELETE /carts/01mb2781hybzgmm79dmgemx7cz 204 (11 ms)
+2026-12-30 00:57:47.907 INFO  [w0 | a product added to a cart is returned with its quantity] STEP PASS   DELETE /carts/01mb2781hybzgmm79dmgemx7cz (11 ms)
+2026-12-30 00:57:47.908 INFO  [w0 | a product added to a cart is returned with its quantity] TEST END   status=passed duration=77 ms
