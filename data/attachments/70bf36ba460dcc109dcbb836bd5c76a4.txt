@@ -1,0 +1,8 @@
+2026-12-31 00:38:37.742 INFO  [w1 | passwords are stored hashed, never in plain text] TEST START "Customer data in the database > passwords are stored hashed, never in plain text" project=db env=local
+2026-12-31 00:38:37.743 INFO  [w1 | passwords are stored hashed, never in plain text] STEP START  POST /users/register
+2026-12-31 00:38:37.963 INFO  [w1 | passwords are stored hashed, never in plain text] <-- POST /users/register 201 (220 ms)
+2026-12-31 00:38:37.963 INFO  [w1 | passwords are stored hashed, never in plain text] STEP PASS   POST /users/register (220 ms)
+2026-12-31 00:38:37.967 INFO  [w1 | passwords are stored hashed, never in plain text] STEP START  DB SELECT password FROM users WHERE email = ?
+2026-12-31 00:38:37.968 INFO  [w1 | passwords are stored hashed, never in plain text] DB SELECT password FROM users WHERE email = ? params=["pw.auto.0fe7d187@example.com"] -> 1 row(s) (1 ms)
+2026-12-31 00:38:37.968 INFO  [w1 | passwords are stored hashed, never in plain text] STEP PASS   DB SELECT password FROM users WHERE email = ? (1 ms)
+2026-12-31 00:38:37.970 INFO  [w1 | passwords are stored hashed, never in plain text] TEST END   status=passed duration=227 ms
