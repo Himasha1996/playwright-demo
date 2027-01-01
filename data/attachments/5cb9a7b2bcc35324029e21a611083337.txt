@@ -1,0 +1,8 @@
+2027-01-01 00:55:02.237 INFO  [w1 | sorting by price low to high orders the grid] TEST START "Product search and filters > sorting by price low to high orders the grid" project=ui env=local
+2027-01-01 00:55:02.311 INFO  [w1 | sorting by price low to high orders the grid] STEP START  Open home page
+2027-01-01 00:55:02.650 INFO  [w1 | sorting by price low to high orders the grid] browser GET http://localhost:8091/users/me -> 401
+2027-01-01 00:55:02.653 INFO  [w1 | sorting by price low to high orders the grid] browser GET http://localhost:8091/users/me -> 401
+2027-01-01 00:55:02.962 INFO  [w1 | sorting by price low to high orders the grid] STEP PASS   Open home page (651 ms)
+2027-01-01 00:55:02.963 INFO  [w1 | sorting by price low to high orders the grid] STEP START  Sort by price,asc
+2027-01-01 00:55:03.104 INFO  [w1 | sorting by price low to high orders the grid] STEP PASS   Sort by price,asc (141 ms)
+2027-01-01 00:55:03.480 INFO  [w1 | sorting by price low to high orders the grid] TEST END   status=passed duration=962 ms

@@ -1,8 +1,0 @@
-2026-12-31 00:38:49.863 INFO  [w2 | search returns only matching products] TEST START "Product search and filters > search returns only matching products" project=ui-firefox env=local
-2026-12-31 00:38:50.136 INFO  [w2 | search returns only matching products] STEP START  Open home page
-2026-12-31 00:38:50.545 INFO  [w2 | search returns only matching products] browser GET http://localhost:8091/users/me -> 401
-2026-12-31 00:38:50.560 INFO  [w2 | search returns only matching products] browser GET http://localhost:8091/users/me -> 401
-2026-12-31 00:38:50.943 INFO  [w2 | search returns only matching products] STEP PASS   Open home page (807 ms)
-2026-12-31 00:38:50.944 INFO  [w2 | search returns only matching products] STEP START  Search for "Pliers"
-2026-12-31 00:38:51.238 INFO  [w2 | search returns only matching products] STEP PASS   Search for "Pliers" (294 ms)
-2026-12-31 00:38:51.460 INFO  [w2 | search returns only matching products] TEST END   status=passed duration=1429 ms

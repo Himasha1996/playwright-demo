@@ -1,0 +1,13 @@
+2027-01-01 00:55:14.035 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] TEST START "Customer data in the database > a customer registered via the UI is stored in the database (UI + DB)" project=db env=local
+2027-01-01 00:55:14.242 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP START  Open registration page
+2027-01-01 00:55:14.741 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2027-01-01 00:55:14.743 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2027-01-01 00:55:14.956 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP PASS   Open registration page (714 ms)
+2027-01-01 00:55:14.957 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP START  Register pw.auto.48dd0fa3@example.com
+2027-01-01 00:55:15.610 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP PASS   Register pw.auto.48dd0fa3@example.com (653 ms)
+2027-01-01 00:55:16.059 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2027-01-01 00:55:16.059 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] browser GET http://localhost:8091/users/me -> 401
+2027-01-01 00:55:16.066 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP START  DB SELECT email, first_name, last_name FROM users WHERE email = ?
+2027-01-01 00:55:16.070 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] DB SELECT email, first_name, last_name FROM users WHERE email = ? params=["pw.auto.48dd0fa3@example.com"] -> 1 row(s) (4 ms)
+2027-01-01 00:55:16.072 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] STEP PASS   DB SELECT email, first_name, last_name FROM users WHERE email = ? (6 ms)
+2027-01-01 00:55:16.291 INFO  [w1 | a customer registered via the UI is stored in the database (UI + DB)] TEST END   status=passed duration=1942 ms

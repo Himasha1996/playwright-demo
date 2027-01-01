@@ -1,0 +1,5 @@
+2027-01-01 00:54:55.775 INFO  [w1 | GET /users/me returns the logged-in customer] TEST START "Users and auth API > GET /users/me returns the logged-in customer" project=api env=local
+2027-01-01 00:54:55.846 INFO  [w1 | GET /users/me returns the logged-in customer] STEP START  GET /users/me
+2027-01-01 00:54:55.861 INFO  [w1 | GET /users/me returns the logged-in customer] <-- GET /users/me 200 (15 ms)
+2027-01-01 00:54:55.861 INFO  [w1 | GET /users/me returns the logged-in customer] STEP PASS   GET /users/me (15 ms)
+2027-01-01 00:54:55.865 INFO  [w1 | GET /users/me returns the logged-in customer] TEST END   status=passed duration=24 ms

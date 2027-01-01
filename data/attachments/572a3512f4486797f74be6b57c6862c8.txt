@@ -1,0 +1,5 @@
+2027-01-01 00:54:56.060 INFO  [w1 | GET /brands lists brands with id, name and slug] TEST START "Brands API > GET /brands lists brands with id, name and slug" project=api env=local
+2027-01-01 00:54:56.061 INFO  [w1 | GET /brands lists brands with id, name and slug] STEP START  GET /brands
+2027-01-01 00:54:56.075 INFO  [w1 | GET /brands lists brands with id, name and slug] <-- GET /brands 200 (14 ms)
+2027-01-01 00:54:56.075 INFO  [w1 | GET /brands lists brands with id, name and slug] STEP PASS   GET /brands (14 ms)
+2027-01-01 00:54:56.082 INFO  [w1 | GET /brands lists brands with id, name and slug] TEST END   status=passed duration=21 ms

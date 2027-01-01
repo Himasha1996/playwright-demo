@@ -1,8 +1,0 @@
-2026-12-31 00:38:30.905 INFO  [w1 | sorting by name Z to A orders the grid] TEST START "Product search and filters > sorting by name Z to A orders the grid" project=ui env=local
-2026-12-31 00:38:30.955 INFO  [w1 | sorting by name Z to A orders the grid] STEP START  Open home page
-2026-12-31 00:38:31.371 INFO  [w1 | sorting by name Z to A orders the grid] browser GET http://localhost:8091/users/me -> 401
-2026-12-31 00:38:31.391 INFO  [w1 | sorting by name Z to A orders the grid] browser GET http://localhost:8091/users/me -> 401
-2026-12-31 00:38:31.658 INFO  [w1 | sorting by name Z to A orders the grid] STEP PASS   Open home page (704 ms)
-2026-12-31 00:38:31.659 INFO  [w1 | sorting by name Z to A orders the grid] STEP START  Sort by name,desc
-2026-12-31 00:38:31.913 INFO  [w1 | sorting by name Z to A orders the grid] STEP PASS   Sort by name,desc (254 ms)
-2026-12-31 00:38:32.363 INFO  [w1 | sorting by name Z to A orders the grid] TEST END   status=passed duration=1102 ms

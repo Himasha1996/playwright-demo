@@ -1,0 +1,14 @@
+2027-01-01 00:54:56.413 INFO  [w0 | adding to an unknown cart returns 404] TEST START "Cart API > adding to an unknown cart returns 404" project=api env=local
+2027-01-01 00:54:56.414 INFO  [w0 | adding to an unknown cart returns 404] STEP START  POST /carts
+2027-01-01 00:54:56.427 INFO  [w0 | adding to an unknown cart returns 404] <-- POST /carts 201 (13 ms)
+2027-01-01 00:54:56.427 INFO  [w0 | adding to an unknown cart returns 404] STEP PASS   POST /carts (13 ms)
+2027-01-01 00:54:56.428 INFO  [w0 | adding to an unknown cart returns 404] STEP START  GET /products/search
+2027-01-01 00:54:56.441 INFO  [w0 | adding to an unknown cart returns 404] <-- GET /products/search {"q":"Combination Pliers"} 200 (11 ms)
+2027-01-01 00:54:56.441 INFO  [w0 | adding to an unknown cart returns 404] STEP PASS   GET /products/search (13 ms)
+2027-01-01 00:54:56.442 INFO  [w0 | adding to an unknown cart returns 404] STEP START  POST /carts/unknown-cart-id
+2027-01-01 00:54:56.455 INFO  [w0 | adding to an unknown cart returns 404] <-- POST /carts/unknown-cart-id 404 (12 ms)
+2027-01-01 00:54:56.455 INFO  [w0 | adding to an unknown cart returns 404] STEP PASS   POST /carts/unknown-cart-id (13 ms)
+2027-01-01 00:54:56.456 INFO  [w0 | adding to an unknown cart returns 404] STEP START  DELETE /carts/01mb7bw858nn8e95tyh96967a2
+2027-01-01 00:54:56.468 INFO  [w0 | adding to an unknown cart returns 404] <-- DELETE /carts/01mb7bw858nn8e95tyh96967a2 204 (12 ms)
+2027-01-01 00:54:56.468 INFO  [w0 | adding to an unknown cart returns 404] STEP PASS   DELETE /carts/01mb7bw858nn8e95tyh96967a2 (12 ms)
+2027-01-01 00:54:56.470 INFO  [w0 | adding to an unknown cart returns 404] TEST END   status=passed duration=42 ms
