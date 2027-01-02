@@ -1,0 +1,9 @@
+2027-01-02 00:55:55.844 INFO  [w3 | product page matches the API data (UI + API)] TEST START "Product details > product page matches the API data (UI + API)" project=ui env=local
+2027-01-02 00:55:55.943 INFO  [w3 | product page matches the API data (UI + API)] STEP START  GET /products/search
+2027-01-02 00:55:55.987 INFO  [w3 | product page matches the API data (UI + API)] <-- GET /products/search {"q":"Combination Pliers"} 200 (43 ms)
+2027-01-02 00:55:55.988 INFO  [w3 | product page matches the API data (UI + API)] STEP PASS   GET /products/search (45 ms)
+2027-01-02 00:55:55.991 INFO  [w3 | product page matches the API data (UI + API)] STEP START  Open product page 01MB9Y934XDQCSPSAJA4CFAS50
+2027-01-02 00:55:56.484 INFO  [w3 | product page matches the API data (UI + API)] browser GET http://localhost:8091/users/me -> 401
+2027-01-02 00:55:56.490 INFO  [w3 | product page matches the API data (UI + API)] browser GET http://localhost:8091/users/me -> 401
+2027-01-02 00:55:56.722 INFO  [w3 | product page matches the API data (UI + API)] STEP PASS   Open product page 01MB9Y934XDQCSPSAJA4CFAS50 (731 ms)
+2027-01-02 00:55:57.226 INFO  [w3 | product page matches the API data (UI + API)] TEST END   status=passed duration=908 ms
